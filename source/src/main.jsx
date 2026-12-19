@@ -10,6 +10,7 @@ import { localDate, setTZ } from './calc.js';
 import { Welcome } from './screens/Welcome.jsx';
 import { ICONS } from './icons.jsx';
 import { bus, mealForNow, afterChange, toast } from './actions.js';
+import { versionChange, APP_VERSION } from './version.js';
 import { onRootBack, pushStep, useBackLayer } from './nav.js';
 import { t, applyLang, getLang, onLang, numLocale, setNumberFormat, getNumberFormat } from './i18n/index.js';
 import { level, RARITY, achName, achDesc } from './game.js';
@@ -80,6 +81,7 @@ function App() {
       pushStep({ nqGuard: true });
     });
   }, []);
+  useEffect(() => { if (versionChange()) setTimeout(() => toast(t('app.updated', { v: APP_VERSION })), 600); }, []);
   useEffect(() => { // new calendar day while the app stays open
     const f = () => { if (document.visibilityState === 'visible') setDate(d => d === localDate() ? d : localDate()); };
     document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f);
@@ -112,7 +114,7 @@ function App() {
         {tab === 'meals' && <Meals date={date} />}
         {tab === 'journey' && <Journey />}
         {tab === 'rewards' && <Rewards />}
-        {tab === 'academy' && <Academy />}
+        {tab === 'academy' && <Academy onCompare={() => setTimeout(() => go('foods'), 150)} />}   {/* wait for the closed article's history step to settle */}
       </main>
       {tab === 'today' && <button class={'fab' + (fabAway ? ' away' : '')} aria-label={t('app.quickAdd')} onClick={() => setAdd(mealForNow())}>＋</button>}
       <div class="tabs"><nav aria-label={t('app.mainNav')}>

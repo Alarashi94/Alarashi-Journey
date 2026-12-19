@@ -1,10 +1,11 @@
+import more from './en-more.js';
 // Academy — English. Original prose; every number is backed by a reference listed in curriculum.js.
 // Section: { id, heading, paragraphs, table?, note?, figures?: [{ asset, alt, caption, labels?, legend? }], refs?: [refKey] }
 // Section ids, figure assets and every number must match the Arabic file (checked by tests/academy.test.js).
 export default {
   title: 'Nutrition Academy',
   opening: 'Every bite has a story',
-  intro: 'Behind every bite is a journey that starts at the table and reaches every cell of your body. Here you can discover how food works, why you need it, and how to choose with understanding.',
+  intro: 'A world of knowledge lies behind the food on your table. Follow the journey from ingredients to the body, and discover why each nutrient matters.',
   coverAlt: '',
   chapters: {
     energy: {
@@ -23,7 +24,7 @@ export default {
         ], figures: [{ asset: 'energy-factors', alt: 'Bar diagram: energy counted per gram on EU labels — carbohydrate 4, protein 4, fat 9, fibre 2, polyols 2.4 kilocalories.', caption: 'One gram of each, drawn to scale. The exact factors are in the table below.',
           labels: { carbs: 'Carbs', protein: 'Protein', fat: 'Fat', fibre: 'Fibre', polyols: 'Polyols', unit: 'kcal counted per gram on EU labels' } }],
           table: { head: ['Per gram', 'kJ', 'kcal'], rows: [['Carbohydrate', '17', '4'], ['Protein', '17', '4'], ['Fat', '37', '9'], ['Alcohol', '29', '7'], ['Fibre', '8', '2'], ['Polyols (sugar alcohols)', '10', '2.4']] },
-          note: 'The energy you calculate from protein, carbohydrate and fat can differ from the value printed on the pack — because of fibre, sugar alcohols and other ingredients, and because of rounding. If the gap is large, it is worth checking the label and the values you entered.' },
+          note: 'The energy you calculate from protein, carbohydrate and fat can differ from the value printed on the pack — because of fibre, sugar alcohols and other ingredients, and because of rounding. If the gap is large, it is worth checking the label and the values you entered. The label value itself is calculated with fixed factors: an estimate, not exactly the energy your body absorbs.' },
         { id: 'inside', heading: 'Inside your body', refs: ['efsa_energy', 'efsa_energy_news'], paragraphs: [
           'Your body spends energy in three ways: on the work of staying alive at rest — breathing, circulation, the brain, body temperature — on digesting food, and on every movement, from walking to the kitchen to a training session.',
           'Food is not turned into movement on the spot. It is digested, absorbed, used or stored, and drawn on over hours and days.',
@@ -35,7 +36,7 @@ export default {
           'Energy is not “good” or “bad”. It is the fuel for thinking, growing, healing, playing with your children and recovering after training.'
         ] },
         { id: 'low', heading: 'When intake stays low', paragraphs: [
-          'A small, planned difference between intake and use is how body fat is reduced. When intake stays far below needs for a long time, the body draws more heavily on its reserves; people often notice tiredness, weaker training sessions and that it becomes harder to get enough protein, vitamins and minerals.',
+          'When intake stays far below needs for a long time, the body draws more and more on its reserves, and it becomes harder to get enough protein, vitamins and minerals. A single lighter day, or a dip on the scales, says little on its own.',
           'Very low intakes, children and teenagers, pregnancy and medical conditions are situations for professional advice, not for an app.'
         ] },
         { id: 'high', heading: 'When intake stays high', paragraphs: [
@@ -49,8 +50,8 @@ export default {
           'Myth: “My calorie target is an exact biological number.”',
           'Reality: it is an estimate. Prediction formulas work for groups; individual needs vary widely with body size, activity, genetics and more. Labels also have tolerances. Treat a target as a starting point, not as a line you must hit to the calorie.'
         ] },
-        { id: 'takeaway', heading: 'Takeaway', paragraphs: [
-          'A calorie is a unit of energy, not a judgement. Your daily need is an estimate that moves with your day. Look at patterns rather than single days — and let the numbers light your way, not rule it.'
+        { id: 'takeaway', heading: 'A thought to take with you', paragraphs: [
+          'A calorie is a measurement, not a verdict on a meal. Behind the numbers is a living body with needs that can change.'
         ] }
       ]
     },
@@ -85,7 +86,7 @@ export default {
           ['DGE (Germany)', 'Adults 19 to under 65', '0.8 g per kg per day'],
           ['DGE (Germany)', 'Adults from 65', '1.0 g per kg per day (estimated value)'],
           ['ISSN (sports science)', 'People who exercise, to build or keep muscle', 'from 1.4 to 2.0 g per kg per day']
-        ] }, note: 'Example: at 80 kg, 0.83 g/kg is about 66 g a day. These figures describe populations; your own needs depend on age, body, activity and health. Your target in NutriQuest is your setting — this chapter does not change it.' },
+        ] }, note: 'Example: at 80 kg, 0.83 g/kg is about 66 g a day. These figures describe populations; your own needs depend on age, body, activity and health. The sports-science range describes people who train regularly; it is not a general target. Your target in NutriQuest is your setting — this chapter does not change it.' },
         { id: 'low', heading: 'When intake stays low', refs: ['ec_protein'], paragraphs: [
           'EFSA considers protein intake in Europe to be adequate for most people. When intake stays too low over a long period, the body’s protein balance shifts and muscle mass can be lost.',
           'A day below your target is not a deficiency. Clinical protein deficiency is a medical diagnosis, usually together with a lack of energy and other nutrients.'
@@ -102,8 +103,8 @@ export default {
           'Myth: “The more protein I eat, the more muscle I build.”',
           'Reality: muscle grows from the training signal plus enough protein. Beyond what the body can use for building, more protein mainly adds energy. Consistency over weeks matters more than one huge shake.'
         ] },
-        { id: 'takeaway', heading: 'Takeaway', paragraphs: [
-          'Protein is your body’s building material, needed every day because tissues are always being renewed. Combine it with movement, spread it across your meals, and remember: enough beats excessive.'
+        { id: 'takeaway', heading: 'A thought to take with you', paragraphs: [
+          'Protein is one of the body’s building materials, not a contest for the largest number. Its role belongs within an adequate, varied diet.'
         ] }
       ]
     },
@@ -122,6 +123,11 @@ export default {
           'Per 100 g, the first has 76 kcal and the second about 78 kcal — almost the same. The second number was smaller only because the cup is smaller. Compare per 100 g; decide by the amount you actually eat.'
         ], figures: [{ asset: 'labels-compare', alt: 'Two dessert cups: 200 grams with 152 kcal per cup, 76 kcal per 100 grams; 125 grams with 98 kcal per cup, about 78 kcal per 100 grams.', caption: 'Made-up example with calculated values.',
           labels: { a: 'Dessert A', b: 'Dessert B', aPack: '152 kcal per cup', bPack: '98 kcal per cup', aPer100: '76 kcal per 100 g', bPer100: '≈ 78 kcal per 100 g' } }] },
+        { id: 'shelf', heading: 'From the shelf to a comparison', refs: ['youreurope'], action: 'compare', paragraphs: [
+          'Two similar puddings sit side by side. First find the label’s reference amount, so you compare like with like. Then look at what matters to you, such as protein or fibre.',
+          'Protein per 100 kcal describes how much protein comes with the energy — it does not rank how healthy a food is overall. A blank fibre field is not evidence that there is none. And when you think about a real meal, use the portion you actually eat.'
+        ], table: { head: ['Made-up label', 'Calculation', 'Result'], rows: [['8 g protein per 100 g', '8 × 150 ÷ 100', '12 g protein in a 150 g portion']] },
+          note: 'A calculation, not a recommendation. In NutriQuest you can put two or three of your own products side by side in My foods → Compare.' },
         { id: 'what', heading: 'What must be on the label?', refs: ['youreurope', 'eu1169'], paragraphs: [
           'For most pre-packed foods in the EU, the nutrition declaration must show: energy, fat, saturates, carbohydrate, sugars, protein and salt. Fibre, vitamins and some other nutrients may be added voluntarily.',
           'German labels use these terms:'
@@ -150,10 +156,11 @@ export default {
           'Myth: “If fibre isn’t on the label, the product has none.”',
           'Reality: fibre is voluntary on EU labels. Missing means unknown, not zero. That is why NutriQuest keeps empty fields as “unknown” and marks totals as incomplete instead of counting them as 0.'
         ] },
-        { id: 'takeaway', heading: 'Takeaway', paragraphs: [
+        { id: 'takeaway', heading: 'A thought to take with you', paragraphs: [
           'Compare per 100 g, decide by your portion. Read salt as sodium × 2.5, remember that “sugars” includes natural sugars, and that the percentages describe an average adult — your targets are your own.'
         ] }
       ]
     }
+  ,...more
   }
 };

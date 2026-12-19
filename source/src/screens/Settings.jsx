@@ -1,3 +1,4 @@
+import { APP_VERSION, checkForUpdate } from '../version.js';
 import { useState } from 'preact/hooks';
 import { Sheet, NumIn } from '../ui.jsx';
 import { useLive, profiles, put, del, getSetting, setSetting, all, uid } from '../db.js';
@@ -91,7 +92,8 @@ export function Settings({ onClose }) {
       </div>
 
       <div class="card small mute">
-        <b style={{ color: "var(--ink)" }}>NutriQuest</b> v0.5 · {tr('about.offline')}<br />
+        <b style={{ color: "var(--ink)" }}>NutriQuest</b> <bdi dir="ltr">v{APP_VERSION}</bdi> · {tr('about.offline')}<br />
+        <button class="btn ghost" style={{ margin: '8px 0' }} onClick={async () => toast(tr('update.' + await checkForUpdate()))}>{tr('update.check')}</button><br />
         {tr('about.off')} <a href="https://world.openfoodfacts.org" style={{ color: 'var(--primary)' }}>Open Food Facts</a> (ODbL).<br />
         {tr('about.font')}<br />
         {tr('about.medical')}

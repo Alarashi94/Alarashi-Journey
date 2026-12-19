@@ -275,9 +275,16 @@ Rather than presenting technical definitions alone, the Academy uses accessible 
 
 | Chapter | Arabic title | Topic |
 |---|---|---|
-| The Energy of Life | وقود الحياة | Calories, metabolism and energy requirements |
+| The Energy of Life | وقود الحياة | Energy, calories and how needs are estimated |
+| Energy in Every Bite | طاقة في كل لقمة | Carbohydrates |
 | The Building Blocks | لبنات البناء | Protein, amino acids and biological functions |
-| Beyond the Label | ما وراء الملصق | Understanding nutritional information and food labels |
+| The Other Side of Fats | الدهون... الوجه الآخر | Dietary fats |
+| The Quiet Companion | الرفيق الصامت | Dietary fibre |
+| A Delicate Balance | ميزان دقيق | Salt and sodium |
+| Sweetness in Balance | حلاوة لها حدود | Sugars |
+| Small Nutrients, Mighty Roles | عناصر صغيرة بأدوار عظيمة | Vitamins and minerals |
+| The Secret of Life | سرّ الحياة | Water and hydration |
+| Beyond the Label | ما وراء الملصق | Food labels and comparing products |
 
 ### An Illustrated Knowledge Experience
 
@@ -305,6 +312,10 @@ The Academy illustrates concepts including:
 - The biological functions of protein.
 - Comparing product packages and portion sizes.
 - Understanding German nutrition labels.
+- The journey of carbohydrates from bread to cells.
+- What fats, fibre, sodium and water do in the body.
+- Total, added and free sugars.
+- Six vitamins and minerals and their roles.
 
 Illustrations are bundled within the application, allowing the educational experience to work offline.
 
@@ -315,9 +326,13 @@ Educational articles are informed by scientific and institutional sources, inclu
 - World Health Organization (WHO).
 - European Food Safety Authority (EFSA).
 - German Nutrition Society (DGE).
-- European food-labelling regulations.
+- U.S. National Institutes of Health (NIH Office of Dietary Supplements, NIDDK, MedlinePlus).
+- The European Commission and EU food-labelling regulations.
 
-The current educational articles are draft learning materials and have not undergone formal scientific or medical review.
+Every chapter's claims were checked against its listed sources (English and Arabic) before publication; each chapter
+shows the date its sources were last checked. This is a documented factual and editorial check — the articles have
+not been reviewed by a dietitian or physician, and no endorsement by any of these organisations is implied.
+Details: `source/ACADEMY-REVIEW.md`.
 
 The Academy is designed for general nutritional education, not personalized medical advice.
 
@@ -480,6 +495,17 @@ The application maintains a consistent visual identity across both languages and
 - [x] Protein per 100 kcal, optional focus and plain factual notes — no scores, no winners
 - [x] Unknown values never treated as zero; grams and millilitres never mixed
 - [x] Comparison and unit regression tests
+
+### Version 0.7 — The Complete Academy
+
+- [x] Seven new bilingual chapters: carbohydrates, fats, fibre, salt, sugars, vitamins & minerals, water
+- [x] Fourteen new original illustrations (a hero and a teaching diagram per chapter)
+- [x] Diagram labels as a readable legend on small phones
+- [x] Source check of all ten chapters, logged in ACADEMY-REVIEW.md; draft badges replaced by a "sources last checked" footer
+- [x] Energy, protein and labels chapters revised (no deficit advice, context for sports values, link to Compare)
+- [x] "Continue exploring" links and a "Back to the Academy" button in every chapter
+- [x] Real app version in Settings, an "updated" notice and a "Check for updates" button
+- [x] Adventure mode named clearly in Settings (turn off for a classic tracker)
 
 ### Future Development
 
