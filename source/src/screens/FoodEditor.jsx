@@ -1,3 +1,4 @@
+import { OffAttribution } from '../ui.jsx';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Sheet, NumIn, PhotoViewer, Thumb } from '../ui.jsx';
 import { savePhoto, photoURL, uid, foodByBarcode, useLive, all } from '../db.js';
@@ -207,7 +208,7 @@ export function FoodEditor({ food: init, onClose, onSaved }) {
       </div>
       <label class="check"><input type="checkbox" checked={f.favorite} onChange={e => set('favorite', e.currentTarget.checked)} /> ★ {tr('fe.favourite')}</label>
       <label class="f"><span>{tr('fe.notes')}</span><textarea class="in" rows="2" value={f.notes} onInput={e => set('notes', e.currentTarget.value)} /></label>
-      {f.provenance === 'Open Food Facts' && <p class="tiny dim">{tr('fe.offNote')}</p>}
+      {(f.provenance === 'Open Food Facts' || f.offCode) && <OffAttribution code={f.offCode || f.barcode} photo={!!f.imageUrl} note />}
       {f.source && <p class="tiny dim">{tr('fe.imported')}</p>}
 
       <button class="btn primary block" style={{ marginTop: 14 }} onClick={save}>{tr('btn.save')}</button>

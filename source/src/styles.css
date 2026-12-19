@@ -424,3 +424,14 @@ html[lang="ar"] .cmp-insight ul{line-height:1.9}
 .logo{min-width:0}
 .lvl{min-width:0;white-space:nowrap}
 @media (max-width:359px){.logo{font-size:0;gap:0}.lvl{gap:6px}}
+/* Legal & Privacy (v0.7.1) */
+.linkrow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 2px;background:none;border:none;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.linkrow:last-child{border-bottom:none}
+.legal{max-width:680px;margin:0 auto;line-height:1.6}
+.legal h3{font-size:17px;margin:20px 0 6px}
+.legal p{margin:0 0 10px}
+.legal a,.attr a{color:var(--primary);text-decoration:underline}
+.legal [lang="ar"]{line-height:1.9;font-size:17px}
+.legal-de{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.legal-de summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.attr{font-size:12px;color:var(--mute);line-height:1.5}

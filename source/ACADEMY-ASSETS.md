@@ -1,6 +1,6 @@
 # Academy illustration manifest
 
-All Academy artwork is **original vector illustration written as code** for NutriQuest (`src/academy/art.jsx`).
+All Academy artwork is **original vector illustration written as code** for Alarashi Journey (formerly NutriQuest) (`src/academy/art.jsx`).
 No stock images, no generated raster images, no scraped supermarket or third-party artwork, no trademarks,
 no photos of people. Each picture is inline SVG: it ships inside the app bundle, makes no network requests,
 works offline after the first visit and adapts to light/dark theme where a panel colour is used.
@@ -35,9 +35,21 @@ the same artwork. Diagrams are not mirrored for Arabic; the German nutrition tab
 | `hydration-hero` | Hydration card + chapter | 1200×675 | none (decorative) | Water glass, soup, fruit, sunlit walk; cyan/sand. | Published (v0.7) |
 | `hydration-balance` | Hydration → Inside the body | 920×470 | 6 numbered markers; HTML legend | Drinks/food in, kidneys regulate, losses via breathing, sweat, urine. No amounts. | Published (v0.7) |
 
-- **Creator / source:** authored for NutriQuest (by Claude, at the owner's request) — no external source.
-- **Licence:** same as the NutriQuest project; no third-party attribution required.
+- **Creator / source:** written as SVG code for this project by an AI assistant (Claude) at the owner's direction, reviewed by the owner. No external images, stock art, traced artwork or third-party logos were used. AI assistance does not by itself guarantee copyright protection; the project licence applies to the extent rights exist.
+- **Licence:** CC BY-NC 4.0 as part of the project's own illustrations (see LICENSE.md); no third-party attribution required.
 - **Size:** all ten illustrations together are about 20 KB of the app bundle (before compression) — far below the 1 MB image budget. Nothing is downloaded when the tab opens.
 - **Accessibility:** decorative art is `aria-hidden`; informative diagrams are `role="img"` with a localized `aria-label` (the figure's `alt`) and a visible localized caption next to an explanation in the text.
 - **Version:** 1 (v0.5).
 - **Not done yet:** painterly, hand-drawn hero artwork as described in the brief. The heroes are clean vector scenes; a painted set can replace them later by swapping the component behind the same asset ID.
+
+## Inventory (v0.7.1)
+
+- **Academy:** 24 illustrations — 1 cover, 10 chapter heroes, 13 teaching figures (`src/academy/art.jsx`).
+- **App icons:** `favicon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` — an abstract ring and four-point star drawn in code for this project (v0.1). No letters or brand marks.
+- **Shortcut icons:** `sc-add.png`, `sc-quick.png`, `sc-scan.png` — simple glyphs drawn in code for this project.
+- **Navigation icons:** `src/icons.jsx` — line icons drawn in code for this project (v0.6).
+- **Achievement symbols, food letter badges:** text glyphs and CSS shapes; no image files.
+- **Screenshots:** none are published in the repository or releases.
+- **Not distributed:** product photos taken by users (stored only on their devices) and Open Food Facts product images (loaded from Open Food Facts at display time, under CC BY-SA, with attribution).
+
+Audited 19 December 2026 for v0.7.1.

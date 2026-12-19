@@ -151,7 +151,7 @@ export default {
       ] },
       { id: 'label', heading: 'Read the label carefully', refs: ['eu_labelling', 'eu1169_annex1'], paragraphs: [
         '“Davon Zucker” on an EU label means total sugars — not added or free sugars. The ingredient list may reveal added sweet ingredients but usually does not say how much.',
-        'That is why the sugar field in NutriQuest is total sugars. It is not a free-sugar tracker.'
+        'That is why the sugar field in Alarashi Journey is total sugars. It is not a free-sugar tracker.'
       ] },
       { id: 'myth', heading: 'Myth and reality', refs: ['who_sugars'], paragraphs: [
         'Myth: “Honey isn’t sugar because it’s natural.”',

@@ -1,3 +1,4 @@
+import { OffAttribution } from '../ui.jsx';
 import { useMemo, useState } from 'preact/hooks';
 import { useLive, foodsActive, get, all, foodByBarcode } from '../db.js';
 import { nutrientsFor, fmt, amountLabel, servingLabel } from '../calc.js';
@@ -115,7 +116,7 @@ export function AddSheet({ date, meal: meal0, onClose, startScan }) {
       {scan && <Scanner onCode={onCode} onClose={() => setScan(false)} />}
       {quick && <QuickEntry date={date} meal={meal} onClose={() => setQuick(false)} />}
       {notFound && <NotFound {...notFound} onClose={() => setNotFound(null)}
-        onPick={p => { setNotFound(null); setNewFood({ ...p, barcode: notFound.code, offCode: p.code }); }}
+        onPick={p => { setNotFound(null); setNewFood({ ...p, barcode: notFound.code, offCode: p.code, provenance: 'Open Food Facts' }); }}
         onCreate={() => { setNotFound(null); setNewFood({ barcode: notFound.code }); }}
         onQuick={() => { setNotFound(null); setQuick(true); }} />}
     </Sheet>
@@ -150,6 +151,7 @@ function NotFound({ code, failed, onClose, onPick, onCreate, onQuick }) {
               <span class="tiny mute">{[p.brand, p.nutr.kcal != null ? `${fmt(p.nutr.kcal, 0)} ${U('kcal')}/100 ${U(p.basis.unit)}` : tr('nf.noValues')].filter(Boolean).join(' · ')}</span></span>
             <span class="mute" aria-hidden="true">›</span></button>))}
         {Array.isArray(res) && !!res.length && <div class="tiny dim">{tr('nf.pickHint')}</div>}
+        {Array.isArray(res) && !!res.length && <OffAttribution photo />}
       </div>
       <a class="btn block" href={`https://www.google.com/search?q=${encodeURIComponent(code)}`} target="_blank" rel="noopener">2 · {tr('nf.web', { code })} ↗</a>
       <button class="btn block" style={{ marginTop: 8 }} onClick={onCreate}>3 · {tr('nf.create')}</button>

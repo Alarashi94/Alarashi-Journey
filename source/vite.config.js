@@ -14,7 +14,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'NutriQuest', short_name: 'NutriQuest', description: 'Track your food. Build your habits. Level up.',
+        name: 'Alarashi Journey', short_name: 'Alarashi', // display names only; start_url/scope (the PWA identity) are unchanged description: 'Track your food. Build your habits. Level up.',
         start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
         background_color: '#101319', theme_color: '#101319', categories: ['health', 'food', 'lifestyle'],
         icons: [
@@ -28,7 +28,7 @@ export default defineConfig({
           { name: 'Add food', short_name: 'Add', url: './#add', icons: [{ src: 'sc-add.png', sizes: '96x96', type: 'image/png' }] }
         ]
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: 'index.html', cleanupOutdatedCaches: true }
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}'], navigateFallback: 'index.html', cleanupOutdatedCaches: true }
     })
   ],
   test: { environment: 'node' }

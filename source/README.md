@@ -1,4 +1,4 @@
-# NutriQuest
+# Alarashi Journey (formerly Alarashi Journey)
 
 Track your food. Build your habits. Level up.
 
@@ -10,7 +10,7 @@ Foods, diary, photos and rewards are stored in the browser's on-device database 
 The phone must load the app once from an `https://` address to install it. GitHub Pages does this for free.
 
 1. Create a free account at github.com, then **New repository** → name `nutriquest` → Public → Create.
-2. Click **uploading an existing file**, unzip `NutriQuest-site.zip`, drag **all files and folders inside it**
+2. Click **uploading an existing file**, unzip `alarashi-journey-site.zip`, drag **all files and folders inside it**
    (index.html, assets/, sw.js, …) into the page → **Commit changes**.
 3. Repository **Settings → Pages** → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)` → Save.
 4. After about a minute the app is at `https://<your-user>.github.io/nutriquest/`.
@@ -19,7 +19,7 @@ The phone must load the app once from an `https://` address to install it. GitHu
 
 1. Open that address in **Chrome**.
 2. Menu ⋮ → **Add to home screen** → Install.
-3. Open NutriQuest. A new phone starts empty: choose language and theme, and — only if you want — your own targets.
+3. Open Alarashi Journey. A new phone starts empty: choose language and theme, and — only if you want — your own targets.
 4. Make a backup now and then (⚙ → Back up & share → e.g. Google Drive). The app reminds you after 7 days.
 
 **Family members** open the same address on *their own* phone and install it the same way. Every phone keeps its
@@ -31,7 +31,7 @@ Uninstalling the app or clearing Chrome's site data deletes your data — the ba
 
 ## Updating the app
 
-Upload the new files from a newer `NutriQuest-site.zip` the same way (replace existing files).
+Upload the new files from a newer `alarashi-journey-site.zip` the same way (replace existing files).
 The installed app picks up the update the next time it is opened; your data stays.
 
 ## For developers
@@ -47,6 +47,13 @@ Stack: Preact + Vite, `idb` (IndexedDB), `vite-plugin-pwa` (offline service work
 BarcodeDetector (Chrome on Android); product lookup uses the Open Food Facts API (ODbL).
 
 `.github/workflows/pages.yml` can build and publish automatically if you push the source instead.
+
+## What's new in v0.7.1 — Personal Edition
+
+**New name: Alarashi Journey** (Arabic: «آل رشي»). The web address, your data and old backups are unchanged.
+Settings has a new **Legal & Privacy** section: about this project, privacy notice (German, English, Arabic),
+licences & credits and the educational disclaimer. Product data and photos from Open Food Facts now show their
+source and licence. No features changed.
 
 ## What's new in v0.7
 
@@ -88,7 +95,7 @@ wish — their own targets. Plans are optional, every value in a plan is optiona
 Settings, and "No targets" can be chosen on any day. Past days always keep the targets they had. "Today" follows the
 phone's own time zone. Existing installs keep everything (plans, diary, photos, XP, language, theme) and skip the welcome.
 
-**Excel import removed.** NutriQuest began as a personal Excel tracker; the one-off workbook import has been retired
+**Excel import removed.** Alarashi Journey began as a personal Excel tracker; the one-off workbook import has been retired
 (and its dependency removed). Foods imported earlier stay exactly as they are. Backup & restore is unchanged.
 
 **Arabic refined** — new wording for plans (خطط التغذية), Balance (توازن), achievements and ranks (أولى الخطوات …
