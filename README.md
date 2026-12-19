@@ -5,7 +5,7 @@
 
 ### رحلتك، غذاؤك، إنجازك.
 
-![Version](https://img.shields.io/badge/Version-0.5.0-blue)
+![Version](https://img.shields.io/badge/Version-0.7.0-blue)
 ![Status](https://img.shields.io/badge/Status-Active_Development-brightgreen)
 ![Platform](https://img.shields.io/badge/Platform-PWA-purple)
 ![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages-black)
@@ -14,7 +14,7 @@
 ![RTL](https://img.shields.io/badge/RTL-Supported-success)
 ![Offline](https://img.shields.io/badge/Offline-Supported-blueviolet)
 ![Account](https://img.shields.io/badge/Account-Not_Required-success)
-![Academy](https://img.shields.io/badge/Academy-Nutrition_Education-goldenrod)
+![Academy](https://img.shields.io/badge/Academy-10_Chapters-goldenrod)
 
 ---
 
@@ -246,9 +246,22 @@ Weight tracking is disabled by default on new installations and can be enabled a
 
 Weight trends and nutritional estimates support informed decisions but do not independently establish changes in body composition.
 
+### ⚖️ Product Comparison
+
+Compare two or three products from your own food library side by side.
+
+- Per 100 g/ml, per saved portion or per package.
+- Protein per 100 kcal alongside the usual nutrition values.
+- Optional focus: protein, fibre, sugars, salt, energy or your own targets.
+- A few plain factual notes — no scores, no "winner", and lower calories are never presented as better.
+- Unknown values stay unknown (never counted as zero); grams and millilitres are never mixed.
+- Read-only: comparing never changes your foods or diary.
+
 ### 🎮 Gamification and Achievements
 
 Make consistency enjoyable through RPG-inspired progression.
+
+**Adventure Mode** (on by default) shows XP, levels and achievements. It can be switched off in Settings for a classic tracker; your records and progress are kept either way.
 
 - Experience points (XP).
 - Player levels and progression.
@@ -581,6 +594,8 @@ Existing users can receive updated application files without creating a new acco
 
 Regular backups are recommended before major application updates.
 
+The installed version is shown in **Settings → About**, together with a **Check for updates** button. After an update has been installed, NutriQuest shows a one-time notice with the new version number.
+
 ## 🔒 Privacy and Data Ownership
 
 NutriQuest is designed around local-first data storage.
@@ -645,35 +660,41 @@ Restoring a complete backup replaces the existing local application data. Backup
 
 ## 📦 Repository Structure
 
-The project separates its development source from its production deployment.
+NutriQuest keeps its development source and GitHub Pages production build in the same repository.
 
-- **Source code:** Application components, database logic, calculations, localization resources, educational content, illustrations, tests and build configuration.
-- **Production build:** Compiled files published through GitHub Pages.
-- **Local testing:** Development and testing outside the production website.
+| Location | Purpose |
+|---|---|
+| `source/` | Application source, development configuration, localization, calculations and tests |
+| `assets/` | Compiled production application assets |
+| `fonts/` | Font licence files for the locally bundled fonts |
+| `index.html` | Production web entry point |
+| `manifest.webmanifest` | Progressive Web App manifest |
+| `sw.js` | Production service worker |
+| `README.md` | Project documentation |
 
-The production website is deployed from the repository root.
+The production website is deployed from the repository root on the `main` branch using GitHub Pages.
 
-The development source is maintained separately.
+The development source is located in `source/`. The production build is generated from that source and published after validation.
 
 ### Development Documentation
 
-The development source includes:
-
-| Document | Purpose |
-|---|---|
-| README.md | Application and development documentation |
-| ACADEMY-ASSETS.md | Academy illustrations and artwork documentation |
-| ACADEMY-REVIEW.md | Scientific references and educational review status |
+- [Development documentation](source/README.md)
+- [Academy artwork and asset documentation](source/ACADEMY-ASSETS.md)
+- [Academy scientific references and source review](source/ACADEMY-REVIEW.md)
 
 ## 👨‍💻 Development
 
-Using the separate development source package, install dependencies:
+Clone the repository and enter the development source directory:
 
 ```bash
-npm install
+git clone https://github.com/Alarashi94/nutriquest.git
+cd nutriquest/source
+npm ci
 ```
 
-Start the local development server:
+`npm ci` installs the exact versions from the committed `package-lock.json` (`npm install` also works).
+
+Start the development server:
 
 ```bash
 npm run dev
@@ -691,7 +712,7 @@ Build the production application:
 npm run build
 ```
 
-The production files are generated in the `dist/` directory.
+The production build is generated in `source/dist/` (Vite's default output directory). Review and test the generated files before publishing them to GitHub Pages. `npm run publish-site` runs the tests, builds, and copies the build into the repository root, keeping `source/` and the documentation.
 
 ### Automated Testing
 
@@ -744,4 +765,4 @@ The application is intended to support informed nutritional decisions and sustai
 
 Developed as an independent personal software project.
 
-**Version 0.5.0 — Active Development**
+**Version 0.7.0 — The Complete Academy · Active Development**
