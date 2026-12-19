@@ -465,6 +465,7 @@ export function SaltHero() {
     </svg>
   );
 }
+SaltBalance.legend = ['fluid', 'nerve'];
 export function SaltBalance({ L }) {
   return (
     <svg viewBox="0 0 920 400" width="100%" role="img" aria-label={L.alt} class="art">
@@ -472,12 +473,12 @@ export function SaltBalance({ L }) {
       {/* fluid balance drop */}
       <path d="M120 70 C 160 130, 180 160, 180 190 C 180 225, 152 250, 120 250 C 88 250, 60 225, 60 190 C 60 160, 80 130, 120 70 Z" fill="#7CC4DF" />
       {[[104, 180], [134, 205], [112, 222]].map(([a, b]) => <circle cx={a} cy={b} r="8" fill="#64748B" />)}
-      <T x={120} y={300} size={34}>{L.fluid}</T>
+      <M x={120} y={300} n={1} />
       {/* nerve signal */}
-      <g transform="translate(320 160)"><circle r="30" fill="#B9B0F2" /><path d="M30 0 L120 0" stroke="#7C6FD8" stroke-width="8" stroke-linecap="round" transform="translate(-200 0)" opacity="0" />
+      <g transform="translate(320 160)"><circle r="30" fill="#B9B0F2" />
         <path d="M-60 60 L-30 60 L-18 30 L-4 90 L8 60 L60 60" fill="none" stroke="#7C6FD8" stroke-width="6" stroke-linejoin="round" transform="translate(-10 -20)" />
         {[-60, -34, 40, 64].map(a => <path d={`M0 0 L${a} ${a > 0 ? -40 : -36}`} stroke="#7C6FD8" stroke-width="5" stroke-linecap="round" />)}</g>
-      <T x={320} y={300} size={34}>{L.nerve}</T>
+      <M x={320} y={300} n={2} />
       {/* calculation card (kept left-to-right so the arithmetic reads correctly in every language) */}
       <g style={{ direction: 'ltr' }}>
         <T x={700} y={70} size={34} w={600} fill="var(--art-mute)">{L.calc}</T>

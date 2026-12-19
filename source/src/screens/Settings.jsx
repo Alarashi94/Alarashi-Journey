@@ -57,7 +57,7 @@ export function Settings({ onClose }) {
               <div class="a">{planSummary(p)}</div>
               {full && p.kcal > 0 && Math.abs(mk - p.kcal) / p.kcal >= 0.05 && <div class="tiny" style={{ color: 'var(--warn-ink)' }}>{tr('settings.macroMismatch', { mk: fmt(mk, 0), kcal: p.kcal })}</div>}
               {!!p.weekdays?.length && <div class="tiny dim">{tr('settings.defaultOn', { days: p.weekdays.map(WD).join(tr('list.sep')) })}</div>}
-            </div><span class="mute flip">›</span></button>);
+            </div><span class="mute" aria-hidden="true">›</span></button>);
         })}
         <button class="btn block" style={{ marginTop: 8 }} onClick={() => setEditP({ id: uid(), isNew: true, name: '', order: data.ps.length ? Math.max(...data.ps.map(p => p.order ?? 0)) + 1 : 0, kcal: null, protein: null, carbs: null, fat: null, sugarGreen: null, sugarRed: null, weekdays: [] })}>＋ {tr('settings.newPlan')}</button>
         <p class="tiny dim">{tr('settings.profilesHint')}</p>
