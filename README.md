@@ -461,6 +461,26 @@ The application maintains a consistent visual identity across both languages and
 - [x] Improved default portion selection in the Smart Assistant
 - [x] First-launch and migration regression tests
 
+### Version 0.6 — Readability, Calm & Product Comparison
+
+- [x] Correct Arabic order for amounts, fractions and units
+- [x] Natural portion names ("3 tablespoons" / «3 ملاعق كبيرة»)
+- [x] Number format setting (like my phone, 1,234.5 or 1.234,5)
+- [x] Light-theme colours, tab labels and hints meeting contrast guidelines
+- [x] Inter typeface for Latin text (El Messiri for Arabic)
+- [x] Undo for plan switches, repeated meals and Balance removals
+- [x] Preview before "Repeat yesterday" (adds entries, never replaces)
+- [x] Larger, separated remove buttons; + button steps aside while scrolling
+- [x] Calm empty day with one clear first step
+- [x] Backup reminder can be postponed for a week
+- [x] Letter badges for foods and line icons for navigation
+- [x] Balance options named after their foods, with practical amounts
+- [x] Error messages that explain what to do next
+- [x] Smart Product Comparison of two or three foods (per 100 g/ml, portion or package)
+- [x] Protein per 100 kcal, optional focus and plain factual notes — no scores, no winners
+- [x] Unknown values never treated as zero; grams and millilitres never mixed
+- [x] Comparison and unit regression tests
+
 ### Future Development
 
 NutriQuest remains under active development.
