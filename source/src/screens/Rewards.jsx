@@ -34,7 +34,8 @@ export function Rewards() {
             <span class="xp">{a.xp} {tr('app.xp')}</span>
             <div class="ic" style={{ background: `color-mix(in srgb, ${c} 22%, transparent)`, color: c }}>{a.icon}</div>
             <b>{achName(a)}</b><small>{achDesc(a)}</small>
-            <small style={{ color: c, fontWeight: 700, marginTop: 6 }}>{got ? tr('rarity.' + a.rarity) + ' · ' + tr('rewards.unlocked') : tr('rarity.' + a.rarity)}</small>
+            {got ? <small style={{ color: 'var(--ink)', fontWeight: 700, marginTop: 6 }}>✓ {tr('rewards.unlocked')} · {tr('rarity.' + a.rarity)}</small>
+              : <small class="lock" style={{ marginTop: 6 }}><span aria-hidden="true">🔒</span> {tr('rewards.locked')}</small>}
           </div>);
         })}
       </div>

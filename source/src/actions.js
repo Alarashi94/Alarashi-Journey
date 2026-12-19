@@ -2,7 +2,7 @@
 import { db, uid, now, put, get, del, ensureDay, changed, all } from './db.js';
 import { nutrientsFor, amountLabel, NUTRIENTS as NUTS } from './calc.js';
 import { evaluate } from './game.js';
-import { t, fmtDate } from './i18n/index.js';
+import { t, fmtDate, numLocale } from './i18n/index.js';
 
 /* tiny event bus for toasts / unlock popups */
 const subs = new Set();
@@ -79,9 +79,17 @@ export async function copyMeal(fromDate, meal, toDate, toMeal) {
   const src = (await db()).getAllFromIndex('entries', 'date', fromDate);
   const list = (await src).filter(e => e.meal === meal);
   await ensureDay(toDate);
-  for (const e of list) await (await db()).put('entries', { ...e, id: uid(), date: toDate, meal: toMeal || meal, createdAt: now(), copiedFrom: e.id });
+  const ids = [];
+  for (const e of list) { const id = uid(); ids.push(id); await (await db()).put('entries', { ...e, id, date: toDate, meal: toMeal || meal, createdAt: now(), copiedFrom: e.id }); }
   changed(); afterChange();
-  return list.length;
+  return ids;   // the new entries only — appended, never replacing anything
+}
+
+/** Undo a copy: removes exactly the entries it created (later, unrelated entries are untouched). */
+export async function removeEntries(ids) {
+  const d = await db();
+  for (const id of ids) await d.delete('entries', id);
+  changed(); afterChange();
 }
 
 export async function logCombo(combo, date, meal) {
@@ -126,7 +134,7 @@ export async function mergeFoods(sourceId, targetId, { useSourceValues = false }
   if ((!m.packageQty) && src.packageQty) m.packageQty = src.packageQty;
   m.favorite = !!(m.favorite || src.favorite); m.labelVerified = !!(m.labelVerified || src.labelVerified);
   m.archived = false;
-  m.notes = [m.notes, t('note.merged', { name: src.name, date: new Date().toLocaleDateString('de-DE') })].filter(Boolean).join('\n');
+  m.notes = [m.notes, t('note.merged', { name: src.name, date: new Date().toLocaleDateString(numLocale()) })].filter(Boolean).join('\n');
   m.version = (m.version || 1) + 1; m.updatedAt = now();
   await fs.put(m);
   // unused source photos

@@ -2,9 +2,9 @@ import { useState } from 'preact/hooks';
 import { useLive, entriesOn, get, profiles, ensureDay, put, all, NO_PLAN } from '../db.js';
 import { totals, sugarBand, fmt, addDays, localDate } from '../calc.js';
 import { Ring, Bar, Thumb, Sheet } from '../ui.jsx';
-import { MEALS, copyMeal, afterChange, toast, mealName } from '../actions.js';
-import { t as tr, fmtDate, plural, U } from '../i18n/index.js';
-import { profileName, entryLabel } from '../labels.js';
+import { MEALS, copyMeal, removeEntries, afterChange, toast, mealName } from '../actions.js';
+import { t as tr, fmtDate, plural, pl, U } from '../i18n/index.js';
+import { profileName, snapName, entryLabel } from '../labels.js';
 import { messageFor } from '../game.js';
 import { EntrySheet } from './AddFlow.jsx';
 import { Assistant } from './Assistant.jsx';
@@ -15,16 +15,17 @@ const BAND = { green: 'var(--green)', yellow: 'var(--yellow)', red: 'var(--red)'
 export function Today({ date, setDate, onAdd }) {
   const today = localDate();
   const data = useLive(async () => {
-    const [entries, day, ps] = await Promise.all([entriesOn(date), get('days', date), profiles()]);
+    const [entries, day, ps, prev] = await Promise.all([entriesOn(date), get('days', date), profiles(), entriesOn(addDays(date, -1))]);
     const d = day && (day.target || day.noTarget) ? day : await ensureDay(date);   // a target-less day can pick up a new plan (today/future only)
     const msg = await messageFor({ date, day: d, entriesCount: entries.length });
-    return { entries: entries.sort((a, b) => a.createdAt.localeCompare(b.createdAt)), day: d, ps, msg };
+    return { entries: entries.sort((a, b) => a.createdAt.localeCompare(b.createdAt)), day: d, ps, msg, prev };
   }, [date]);
   const [edit, setEdit] = useState(null);
   const [saveCombo, setSaveCombo] = useState(null);
   const [assist, setAssist] = useState(false);
+  const [repeat, setRepeat] = useState(false);
   if (!data) return <div class="empty">{tr('loading')}</div>;
-  const { entries, day, ps, msg } = data;
+  const { entries, day, ps, msg, prev } = data;
   const t = totals(entries);
   const tg = day.target || {};                 // no plan → no targets: totals only, never "0 left"
   const hasKcal = typeof tg.kcal === 'number' && tg.kcal > 0;
@@ -32,6 +33,17 @@ export function Today({ date, setDate, onAdd }) {
   const band = sugarBand(t.sugar.incomplete && t.sugar.known === 0 ? null : t.sugar.value, tg.sugarGreen, tg.sugarRed);
   const label = date === today ? tr('date.today') : date === addDays(today, -1) ? tr('date.yesterday') : fmtDate(date, { weekday: 'long' });
   const remaining = hasKcal ? tg.kcal - t.kcal.value : null;
+
+  // Changing the plan only changes this day's targets; the toast says what changed and can put it back exactly.
+  const switchPlan = async id => {
+    if ((id === NO_PLAN && !day.profileId) || id === day.profileId) return;
+    const before = { ...day };
+    const after = await ensureDay(date, id);
+    const k = after.target?.kcal;
+    toast(k ? tr('plan.switched', { name: snapName(after.target, after.profileId), kcal: fmt(k, 0) }) : tr('plan.switchedNone'),
+      async () => { await put('days', before); afterChange(); });
+  };
+  const prevKcal = prev.reduce((s, e) => s + (e.nutr.kcal || 0), 0), prevUnknown = prev.some(e => e.nutr.kcal == null);
 
   return (
     <div>
@@ -44,8 +56,8 @@ export function Today({ date, setDate, onAdd }) {
       </div>
 
       {ps.length > 0 && <div class="seg" role="group" aria-label={tr('profile.aria')}>
-        {ps.map(p => <button aria-pressed={day.profileId === p.id} onClick={() => ensureDay(date, p.id)}>{p.id === 'rest' ? '🌙 ' : p.id === 'workout' ? '⚡ ' : ''}{profileName(p)}</button>)}
-        <button aria-pressed={!day.profileId} onClick={() => ensureDay(date, NO_PLAN)}>{tr('profile.none')}</button>
+        {ps.map(p => <button aria-pressed={day.profileId === p.id} onClick={() => switchPlan(p.id)}>{p.id === 'rest' ? '🌙 ' : p.id === 'workout' ? '⚡ ' : ''}{profileName(p)}</button>)}
+        <button aria-pressed={!day.profileId} onClick={() => switchPlan(NO_PLAN)}>{tr('profile.none')}</button>
       </div>}
 
       <div class="card">
@@ -71,10 +83,8 @@ export function Today({ date, setDate, onAdd }) {
 
       {msg && <p class="msg">{msg}</p>}
 
-      {!entries.length && <button class="btn block" style={{ marginTop: 6 }} onClick={async () => {
-        let n = 0; for (const [k] of MEALS) n += await copyMeal(addDays(date, -1), k, date);
-        toast(n ? tr('today.repeated', { n }) : tr('today.nothingYesterday'));
-      }}>↻ {tr('today.repeatDay')}</button>}
+      {!entries.length && prev.length > 0 && <button class="btn block" style={{ marginTop: 6 }} onClick={() => setRepeat(true)}>↻ {tr('today.repeatDay')} <span class="mute">· <span class="qty">{pl('count.items', prev.length)}</span></span></button>}
+      {repeat && <RepeatSheet from={addDays(date, -1)} to={date} prev={prev} existing={entries.length} kcal={prevKcal} unknown={prevUnknown} onClose={() => setRepeat(false)} />}
 
       {!hasKcal && date === today && entries.length > 0 && <button class="assist muted" onClick={() => window.dispatchEvent(new Event('nq:settings'))}>
         <span class="ic" aria-hidden="true">⚖</span>
@@ -100,7 +110,10 @@ export function Today({ date, setDate, onAdd }) {
             ))}
             <div class="addline">
               <button class="btn" onClick={() => onAdd(k)}>＋ {tr('btn.add')}</button>
-              {!list.length && <button class="btn ghost" onClick={async () => { const n = await copyMeal(addDays(date, -1), k, date); toast(n ? tr('today.copied', { n }) : tr('today.nothingMeal', { meal: name })); }}>↻ {tr('today.sameAsYesterday')}</button>}
+              {!list.length && prev.some(e => (e.meal || 'snacks') === k) && <button class="btn ghost" onClick={async () => {
+                const ids = await copyMeal(addDays(date, -1), k, date);
+                toast(tr('today.copied', { n: ids.length }), () => removeEntries(ids));
+              }}>↻ {tr('today.sameAsYesterday')}</button>}
               {list.length > 1 && <button class="btn ghost" onClick={() => setSaveCombo({ meal: k, list })}>☆ {tr('today.saveAsMeal')}</button>}
             </div>
           </div>
@@ -129,6 +142,31 @@ function SaveCombo({ meal, list, onClose }) {
         await put('combos', { id: uid(), name: name.trim(), meal, items: list.map(e => ({ foodId: e.foodId, name: e.foodName, amount: e.amount, label: e.label })), createdAt: now() });
         afterChange(); toast(tr('combo.saved')); onClose();
       }}>{tr('combo.save')}</button>
+    </Sheet>
+  );
+}
+
+/** Preview before copying a whole day: what, from when, how much is known — appended to today, never replacing. */
+function RepeatSheet({ from, to, prev, existing, kcal, unknown, onClose }) {
+  const [busy, setBusy] = useState(false);
+  const byMeal = MEALS.map(([k, n]) => [n, prev.filter(e => (e.meal || 'snacks') === k)]).filter(([, l]) => l.length);
+  return (
+    <Sheet title={tr('repeat.title')} onClose={onClose}>
+      <p class="mute" style={{ marginTop: 0 }}>{tr('repeat.from', { date: fmtDate(from, { weekday: 'long', day: 'numeric', month: 'long' }) })}</p>
+      <div class="card">
+        {byMeal.map(([n, l]) => <div class="row small" style={{ padding: '4px 0' }}><b class="grow">{n}</b><span class="mute">{l.map(e => e.foodName).join(tr('list.sep'))}</span></div>)}
+        <div class="row" style={{ borderTop: '1px solid var(--line)', marginTop: 6, paddingTop: 8 }}>
+          <span class="grow">{pl('count.items', prev.length)}</span>
+          <b class="qty">{unknown ? '≥ ' : ''}{fmt(kcal, 0)} {U('kcal')}</b></div>
+        {unknown && <p class="tiny dim" style={{ margin: '4px 0 0' }}>{tr('repeat.unknown')}</p>}
+      </div>
+      <p class="small">{existing ? tr('repeat.appendTo', { n: existing }) : tr('repeat.append')}</p>
+      <button class="btn primary block" disabled={busy} onClick={async () => {
+        setBusy(true);
+        let ids = []; for (const [k] of MEALS) ids = ids.concat(await copyMeal(from, k, to));
+        toast(tr('today.repeated', { n: ids.length }), () => removeEntries(ids));
+        onClose();
+      }}>↻ {tr('repeat.go', { items: pl('count.items', prev.length) })}</button>
     </Sheet>
   );
 }

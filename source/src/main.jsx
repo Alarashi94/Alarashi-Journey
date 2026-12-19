@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import './fonts.css';
 import '@fontsource/el-messiri/arabic-400.css';
 import '@fontsource/el-messiri/arabic-600.css';
 import '@fontsource/el-messiri/arabic-700.css';
@@ -9,7 +10,7 @@ import { localDate, setTZ } from './calc.js';
 import { Welcome } from './screens/Welcome.jsx';
 import { bus, mealForNow, afterChange, toast } from './actions.js';
 import { onRootBack, pushStep, useBackLayer } from './nav.js';
-import { t, applyLang, getLang, onLang, numLocale } from './i18n/index.js';
+import { t, applyLang, getLang, onLang, numLocale, setNumberFormat, getNumberFormat } from './i18n/index.js';
 import { level, RARITY, achName, achDesc } from './game.js';
 import { Today } from './screens/Today.jsx';
 import { Foods } from './screens/Foods.jsx';
@@ -37,6 +38,13 @@ function App() {
   const [date, setDate] = useState(localDate());
   const [add, setAdd] = useState(START_ACTION === 'add' || START_ACTION === 'scan' ? mealForNow() : null);
   const [quick, setQuick] = useState(START_ACTION === 'quick');
+  // The + button steps aside while scrolling down (so it never sits on numbers) and returns on scroll-up.
+  const [fabAway, setFabAway] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    const f = () => { const y = scrollY; if (y > last + 6 && y > 120) setFabAway(true); else if (y < last - 6 || y < 120) setFabAway(false); last = y; };
+    addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f);
+  }, []);
   const [settings, setSettings] = useState(false);
   const [welcome, setWelcome] = useState(START_WELCOME);
   const [toastMsg, setToast] = useState(null);
@@ -46,12 +54,13 @@ function App() {
   const setUnlock = () => setQueue(q => q.slice(1));
   const head = useLive(async () => ({
     xp: (await all('events')).reduce((s, e) => s + (e.xp || 0), 0), gam: await getSetting('gamification', true),
-    last: await getSetting('lastBackup', null), n: (await all('entries')).length, language: await getSetting('language', 'en')
+    last: await getSetting('lastBackup', null), n: (await all('entries')).length, language: await getSetting('language', 'en'), numberFormat: await getSetting('numberFormat', 'auto')
   }), []);
 
   // language: re-render everything on switch; a restored backup can change it too
   useEffect(() => onLang(l => { setLangState(l); changed(); }), []);
   useEffect(() => { if (head && head.language !== getLang()) applyLang(head.language); }, [head?.language]);
+  useEffect(() => { if (head && head.numberFormat !== getNumberFormat()) setNumberFormat(head.numberFormat); }, [head?.numberFormat]);
 
   useEffect(() => { const f = () => setSettings(true); addEventListener('nq:settings', f); return () => removeEventListener('nq:settings', f); }, []);
   useEffect(() => bus.on(e => {
@@ -99,7 +108,7 @@ function App() {
         {tab === 'rewards' && <Rewards />}
         {tab === 'academy' && <Academy />}
       </main>
-      {tab === 'today' && <button class="fab" aria-label={t('app.quickAdd')} onClick={() => setAdd(mealForNow())}>＋</button>}
+      {tab === 'today' && <button class={'fab' + (fabAway ? ' away' : '')} aria-label={t('app.quickAdd')} onClick={() => setAdd(mealForNow())}>＋</button>}
       <div class="tabs"><nav aria-label={t('app.mainNav')}>
         {TABS.map(([k, ic]) => <button aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}><span aria-hidden="true">{ic}</span>{t('nav.' + k)}</button>)}
       </nav></div>
@@ -126,6 +135,7 @@ let START_WELCOME = false;
   await seed();
   setTZ(await getSetting('tz'));
   START_WELCOME = (await getSetting('onboarding', 'done')) === 'pending' && !START_ACTION;
+  setNumberFormat(await getSetting('numberFormat', 'auto'));
   applyLang(await getSetting('language', 'en'));   // before first render: no flash of the wrong direction
   document.documentElement.dataset.theme = await getSetting('theme', 'dark');
   render(<App />, document.getElementById('app'));

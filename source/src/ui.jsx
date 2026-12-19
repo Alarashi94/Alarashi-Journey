@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { photoURL } from './db.js';
 import { fmt, parseNum } from './calc.js';
 import { useBackLayer } from './nav.js';
-import { t as tr, U } from './i18n/index.js';
+import { t as tr, U, decStr } from './i18n/index.js';
 
 export function Sheet({ title, onClose, children, full, actions }) {
   const ref = useRef();
@@ -50,7 +50,7 @@ export function Ring({ value, target, size = 150 }) {
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--card2)" stroke-width="12" />
 {p > 0 && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round"
           stroke-dasharray={`${Math.min(1, p) * C} ${C}`} style={{ transition: 'stroke-dasharray .4s ease' }} />}
-        {over && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--xp)" stroke-width="12" stroke-linecap="round" stroke-dasharray={`${Math.min(1, p - 1) * C} ${C}`} opacity=".9" />}
+        {over && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--over)" stroke-width="12" stroke-linecap="round" stroke-dasharray={`${Math.min(1, p - 1) * C} ${C}`} />}
       </svg>
       <div class="c"><div><b>{fmt(value, 0)}</b><small>{has ? tr('ring.of', { target: fmt(target, 0) }) : tr('ring.today')}</small></div></div>
     </div>
@@ -72,8 +72,8 @@ export function Bar({ label, value, target, color, unit = 'g', incomplete }) {
 
 /** Numeric input that accepts decimal comma; empty = unknown (null). */
 export function NumIn({ value, onChange, placeholder = '–', warn, label, unit, step }) {
-  const [txt, setTxt] = useState(value == null ? '' : String(value).replace('.', ','));
-  useEffect(() => { const cur = parseNum(txt); if (cur !== value) setTxt(value == null ? '' : String(value).replace('.', ',')); }, [value]);
+  const [txt, setTxt] = useState(decStr(value));
+  useEffect(() => { const cur = parseNum(txt); if (cur !== value) setTxt(decStr(value)); }, [value]);
   return (
     <label class="f"><span>{label}{unit ? ` (${U(unit)})` : ''}</span>
       <input class={'in' + (warn ? ' warn' : '')} inputMode="decimal" placeholder={placeholder} value={txt} step={step}

@@ -51,7 +51,11 @@ export function Assistant({ date, onClose }) {
     const r = nutrientsFor(it.food, amount);
     setItems(items.map((x, j) => j === i ? { ...x, amount, base: r.base.qty, nutr: r.nutr, edited: true } : x));
   };
-  const remove = i => setItems(items.filter((_, j) => j !== i));
+  const remove = i => {
+    const before = items, name = items[i].food.name;
+    setItems(items.filter((_, j) => j !== i));
+    toast(tr('toast.removed', { name }), () => setEdit(before));   // easy to take back
+  };
   const rebalance = () => {
     const locked = {}; items.forEach((it, i) => { if (it.edited) locked[i] = it.base; });
     const r = solve(rem, items.map(i => i.food), locked);
@@ -94,11 +98,11 @@ export function Assistant({ date, onClose }) {
               <div class="row" style={{ padding: '8px 0', borderBottom: '1px solid var(--line)' }}>
                 <Thumb photoId={it.food.photoFront} imageUrl={it.food.imageUrl} category={it.food.category} />
                 <div class="grow" style={{ minWidth: 0 }}><div class="ell" dir="auto" style={{ fontWeight: 650 }}>{it.food.name}</div>
-                  <div class="tiny mute">{amountLabel(it.food, it.amount)}{it.amount.unit.startsWith('portion:') ? ` · ${fmt(it.base, 0)} ${U(it.food.basis.unit)}` : ''} · {fmt(it.nutr.kcal, 0)} {U('kcal')} · {tr('abbr.p')} {fmt(it.nutr.protein)}</div></div>
+                  <div class="tiny mute meta"><span class="qty">{amountLabel(it.food, it.amount)}</span>{it.amount.unit.startsWith('portion:') && <span class="qty">{fmt(it.base, 0)} {U(it.food.basis.unit)}</span>}<span class="qty">{fmt(it.nutr.kcal, 0)} {U('kcal')}</span><span class="qty">{fmt(it.nutr.protein)} {U('g')} {tr('nut.protein')}</span></div></div>
                 <div class="mini">
                   <button aria-label={tr('assist.less', { name: it.food.name })} onClick={() => change(i, -1)}>−</button>
                   <button aria-label={tr('assist.more', { name: it.food.name })} onClick={() => change(i, 1)}>＋</button>
-                  <button aria-label={tr('btn.removeName', { name: it.food.name })} onClick={() => remove(i)}>✕</button>
+                  <button class="rm" aria-label={tr('btn.removeName', { name: it.food.name })} onClick={() => remove(i)}>✕</button>
                 </div>
               </div>))}
             <div style={{ marginTop: 10 }}>
