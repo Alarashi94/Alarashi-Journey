@@ -48,6 +48,18 @@ BarcodeDetector (Chrome on Android); product lookup uses the Open Food Facts API
 
 `.github/workflows/pages.yml` can build and publish automatically if you push the source instead.
 
+## What's new in v0.7
+
+**The complete Academy.** Ten illustrated chapters in English and Arabic: energy, carbohydrates, protein, fats,
+fibre, salt, sugars, vitamins & minerals, water and food labels. Each new chapter has its own artwork and a teaching
+diagram. All chapters were checked against their sources before publishing, and each shows when its sources were
+last checked; it is general nutrition education, not medical advice, and has not been reviewed by a dietitian.
+Chapters end with links to related chapters and a way back. The labels chapter now links to *My foods → Compare*.
+
+**Know which version you have.** Settings shows the installed version and has a *Check for updates* button; after an
+update the app tells you once that it was updated. The rewards switch is now called *Adventure mode* — turn it off for
+a classic tracker. Your data is unchanged.
+
 ## What's new in v0.6
 
 **Easier to read, in both languages.** Amounts stay in the right order in Arabic ("1½ × 2 EL" now reads as

@@ -48,11 +48,11 @@ export function Today({ date, setDate, onAdd }) {
   return (
     <div>
       <div class="datebar">
-        <button class="iconbtn flip" aria-label={tr('date.prev')} onClick={() => setDate(addDays(date, -1))}>‹</button>
+        <button class="iconbtn" aria-label={tr('date.prev')} onClick={() => setDate(addDays(date, -1))}>‹</button>
         <button class="d" aria-label={tr('date.choose')}>{label}<small>{fmtDate(date, { day: 'numeric', month: 'long', year: 'numeric' })}</small>
           <input type="date" value={date} onChange={e => e.currentTarget.value && setDate(e.currentTarget.value)} aria-label={tr('date.pick')} />
         </button>
-        <button class="iconbtn flip" aria-label={tr('date.next')} onClick={() => setDate(addDays(date, 1))}>›</button>
+        <button class="iconbtn" aria-label={tr('date.next')} onClick={() => setDate(addDays(date, 1))}>›</button>
       </div>
 
       {ps.length > 0 && <div class="seg" role="group" aria-label={tr('profile.aria')}>
@@ -98,11 +98,11 @@ export function Today({ date, setDate, onAdd }) {
       {!hasKcal && date === today && entries.length > 0 && <button class="assist muted" onClick={() => window.dispatchEvent(new Event('nq:settings'))}>
         <span class="ic" aria-hidden="true">⚖</span>
         <span class="grow"><b>{tr('assist.title')}</b><span class="s">{tr('assist.noTargets')}</span></span>
-        <span class="mute flip">›</span></button>}
+        <span class="mute" aria-hidden="true">›</span></button>}
       {remaining > 50 && entries.length > 0 && <button class="assist" onClick={() => setAssist(true)}>
         <span class="ic" aria-hidden="true">✨</span>
         <span class="grow"><b>{tr('assist.entry')}</b><span class="s">{tr('assist.entrySub')}</span></span>
-        <span class="mute flip">›</span></button>}
+        <span class="mute" aria-hidden="true">›</span></button>}
 
       {MEALS.map(([k, name]) => {
         const list = entries.filter(e => (e.meal || 'snacks') === k);

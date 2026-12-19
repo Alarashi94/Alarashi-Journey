@@ -1,3 +1,4 @@
+import { APP_VERSION, checkForUpdate } from '../version.js';
 import { useState } from 'preact/hooks';
 import { Sheet, NumIn } from '../ui.jsx';
 import { useLive, profiles, put, del, getSetting, setSetting, all, uid } from '../db.js';
@@ -56,7 +57,7 @@ export function Settings({ onClose }) {
               <div class="a">{planSummary(p)}</div>
               {full && p.kcal > 0 && Math.abs(mk - p.kcal) / p.kcal >= 0.05 && <div class="tiny" style={{ color: 'var(--warn-ink)' }}>{tr('settings.macroMismatch', { mk: fmt(mk, 0), kcal: p.kcal })}</div>}
               {!!p.weekdays?.length && <div class="tiny dim">{tr('settings.defaultOn', { days: p.weekdays.map(WD).join(tr('list.sep')) })}</div>}
-            </div><span class="mute flip">›</span></button>);
+            </div><span class="mute" aria-hidden="true">›</span></button>);
         })}
         <button class="btn block" style={{ marginTop: 8 }} onClick={() => setEditP({ id: uid(), isNew: true, name: '', order: data.ps.length ? Math.max(...data.ps.map(p => p.order ?? 0)) + 1 : 0, kcal: null, protein: null, carbs: null, fat: null, sugarGreen: null, sugarRed: null, weekdays: [] })}>＋ {tr('settings.newPlan')}</button>
         <p class="tiny dim">{tr('settings.profilesHint')}</p>
@@ -91,7 +92,8 @@ export function Settings({ onClose }) {
       </div>
 
       <div class="card small mute">
-        <b style={{ color: "var(--ink)" }}>NutriQuest</b> v0.5 · {tr('about.offline')}<br />
+        <b style={{ color: "var(--ink)" }}>NutriQuest</b> <bdi dir="ltr">v{APP_VERSION}</bdi> · {tr('about.offline')}<br />
+        <button class="btn ghost" style={{ margin: '8px 0' }} onClick={async () => toast(tr('update.' + await checkForUpdate()))}>{tr('update.check')}</button><br />
         {tr('about.off')} <a href="https://world.openfoodfacts.org" style={{ color: 'var(--primary)' }}>Open Food Facts</a> (ODbL).<br />
         {tr('about.font')}<br />
         {tr('about.medical')}

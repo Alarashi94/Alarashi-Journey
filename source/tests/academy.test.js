@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { CHAPTERS, REFS, CHAPTER_REFS } from '../src/academy/curriculum.js';
+import { CHAPTERS, REFS, CHAPTER_REFS, RELATED } from '../src/academy/curriculum.js';
 import { ART } from '../src/academy/art.jsx';
 import en from '../src/academy/en.js';
 import ar from '../src/academy/ar.js';
@@ -37,7 +37,7 @@ it('tables have the same shape in both languages', () => {
   });
 });
 it('numbers in the chapters are the same in both languages', () => {
-  const nums = ch => JSON.stringify(ch.sections).match(/\d+(?:\.\d+)?/g).filter(n => n.length > 1 || +n > 1).sort();
+  const nums = ch => (JSON.stringify(ch.sections).match(/\d+(?:\.\d+)?/g) || []).filter(n => n.length > 1 || +n > 1).sort();
   for (const c of CHAPTERS) expect(nums(ar.chapters[c.id])).toEqual(nums(en.chapters[c.id]));
 });
 it('section sources are the same in both languages and listed in the chapter', () => {
@@ -52,6 +52,22 @@ it('every chapter has references, all with https links', () => {
     for (const k of CHAPTER_REFS[c.id]) { expect(REFS[k], k).toBeTruthy(); expect(REFS[k].url).toMatch(/^https:\/\//); }
   }
 });
-it('unreviewed chapters carry no review date', () => {
-  for (const c of CHAPTERS) if (!c.reviewed) expect(c.lastReviewed).toBeNull();
+it('publication status is honest: known status, a real check date only when published, no invented clinical review', () => {
+  for (const c of CHAPTERS) {
+    expect(['writing', 'factual_check', 'editorial_check', 'published']).toContain(c.status);
+    if (c.status === 'published') { expect(c.sourcesChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/); expect(Number.isNaN(Date.parse(c.sourcesChecked))).toBe(false); }
+    else expect(c.sourcesChecked ?? null).toBeNull();
+    expect(c.clinicalReview).toBeNull();
+  }
+});
+it('ten chapters in the specified order, related links resolve', () => {
+  expect(CHAPTERS.map(c => c.id)).toEqual(['energy', 'carbohydrates', 'protein', 'fats', 'fibre', 'salt', 'sugar', 'micronutrients', 'hydration', 'labels']);
+  for (const c of CHAPTERS) for (const r of RELATED[c.id]) expect(CHAPTERS.map(x => x.id)).toContain(r);
+});
+it('every chapter has opening, myth and takeaway sections in both languages', () => {
+  for (const c of CHAPTERS) for (const L of [en, ar]) {
+    const ids = secs(L, c.id).map(s => s.id);
+    for (const k of ['opening', 'myth', 'takeaway']) expect(ids, `${c.id}`).toContain(k);
+    for (const s of secs(L, c.id)) for (const p of s.paragraphs) expect(p.trim().length, `${c.id}/${s.id}`).toBeGreaterThan(10);
+  }
 });
