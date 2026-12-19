@@ -35,14 +35,14 @@ export function Meals({ date }) {
       <div class="card">
         <div class="row between"><h2 class="h2">{tr('meals.recipes')}</h2><button class="btn" onClick={() => setRecipe({})}>＋ {tr('meals.recipe')}</button></div>
         <p class="tiny mute">{tr('meals.recipesHint')}</p>
-        {recipes.map(r => <button class="entry" onClick={() => setRecipe(r)}><Thumb photoId={r.photoFront} category="Recipe" /><div class="grow"><div class="n">{r.name}</div><Macro n={r.nutr} per={r.basis.unit === 'serving' ? '/ ' + tr('unit.serving1') : '/ 100 ' + U('g')} /></div></button>)}
+        {recipes.map(r => <button class="entry" onClick={() => setRecipe(r)}><Thumb photoId={r.photoFront} category="Recipe" name={r.name} /><div class="grow"><div class="n">{r.name}</div><Macro n={r.nutr} per={r.basis.unit === 'serving' ? '/ ' + tr('unit.serving1') : '/ 100 ' + U('g')} /></div></button>)}
         {!recipes.length && <div class="empty small">{tr('meals.noRecipes')}</div>}
       </div>
 
       <div class="card">
         <div class="row between"><h2 class="h2">{tr('meals.ready')}</h2><button class="btn" onClick={() => setReady({ type: 'ready', category: 'Ready meals' })}>＋ {tr('meals.readyOne')}</button></div>
         <p class="tiny mute">{tr('meals.readyHint')}</p>
-        {readyMeals.map(r => <button class="entry" onClick={() => setReady(r)}><Thumb photoId={r.photoFront} imageUrl={r.imageUrl} category="Ready meals" /><div class="grow"><div class="n">{r.name}</div><div class="a">{amountLabel(r, defaultAmount(r))}</div></div></button>)}
+        {readyMeals.map(r => <button class="entry" onClick={() => setReady(r)}><Thumb photoId={r.photoFront} imageUrl={r.imageUrl} name={r.name} category="Ready meals" /><div class="grow"><div class="n">{r.name}</div><div class="a">{amountLabel(r, defaultAmount(r))}</div></div></button>)}
         {!readyMeals.length && <div class="empty small">{tr('meals.noneYet')}</div>}
       </div>
       {recipe && <RecipeEditor recipe={recipe} onClose={() => setRecipe(null)} />}

@@ -5,9 +5,10 @@ import '@fontsource/el-messiri/arabic-400.css';
 import '@fontsource/el-messiri/arabic-600.css';
 import '@fontsource/el-messiri/arabic-700.css';
 import './styles.css';
-import { seed, useLive, getSetting, all, changed } from './db.js';
+import { seed, useLive, getSetting, all, changed, setSetting } from './db.js';
 import { localDate, setTZ } from './calc.js';
 import { Welcome } from './screens/Welcome.jsx';
+import { ICONS } from './icons.jsx';
 import { bus, mealForNow, afterChange, toast } from './actions.js';
 import { onRootBack, pushStep, useBackLayer } from './nav.js';
 import { t, applyLang, getLang, onLang, numLocale, setNumberFormat, getNumberFormat } from './i18n/index.js';
@@ -24,7 +25,7 @@ import { QuickEntry } from './screens/QuickEntry.jsx';
 
 function Layer({ onClose, children }) { useBackLayer(onClose); return children; }
 
-const TABS = [['today', '◉'], ['foods', '▦'], ['meals', '◫'], ['journey', '↗'], ['rewards', '✦'], ['academy', '❖']];
+const TABS = ['today', 'foods', 'meals', 'journey', 'rewards', 'academy'].map(k => [k, ICONS[k]]);
 const VALID = new Set(TABS.map(x => x[0]));
 const START_ACTION = ['scan', 'quick', 'add'].includes(location.hash.slice(1)) ? location.hash.slice(1) : null;  // icon shortcuts
 const START_TAB = VALID.has(location.hash.slice(1)) ? location.hash.slice(1) : 'today';
@@ -54,7 +55,7 @@ function App() {
   const setUnlock = () => setQueue(q => q.slice(1));
   const head = useLive(async () => ({
     xp: (await all('events')).reduce((s, e) => s + (e.xp || 0), 0), gam: await getSetting('gamification', true),
-    last: await getSetting('lastBackup', null), n: (await all('entries')).length, language: await getSetting('language', 'en'), numberFormat: await getSetting('numberFormat', 'auto')
+    last: await getSetting('lastBackup', null), n: (await all('entries')).length, language: await getSetting('language', 'en'), snooze: await getSetting('backupSnooze', null), numberFormat: await getSetting('numberFormat', 'auto')
   }), []);
 
   // language: re-render everything on switch; a restored backup can change it too
@@ -90,16 +91,21 @@ function App() {
     else history.replaceState({ nqTab: k }, '', '#' + k);              // tab → tab: same step
     setTab(k); scrollTo(0, 0);
   };
-  const needBackup = head && head.n >= 5 && (!head.last || Date.now() - new Date(head.last) > 7 * 864e5);
+  // Calm reminder: only with real data, at most weekly after the last backup, and "Later" really means later (7 days).
+  const needBackup = head && head.n >= 5 && (!head.last || Date.now() - new Date(head.last) > 7 * 864e5) && (!head.snooze || Date.now() > new Date(head.snooze).getTime());
 
   return (
     <div class="app">
       <header class="top">
         <div class="logo"><i aria-hidden="true" />NutriQuest</div>
         {head?.gam ? <button class="lvl" onClick={() => go('rewards')} aria-label={t('app.levelAria', { lvl: level(head.xp), xp: head.xp })}><b>{t('app.lv', { lvl: level(head.xp) })}</b><bdi>{head.xp.toLocaleString(numLocale())}</bdi> {t('app.xp')}</button> : <span style={{ marginInlineStart: 'auto' }} />}
-        <button class="iconbtn" aria-label={t('settings.title')} onClick={() => setSettings(true)}>⚙</button>
+        <button class="iconbtn" aria-label={t('settings.title')} onClick={() => setSettings(true)}><ICONS.settings /></button>
       </header>
-      {needBackup && tab === 'today' && <button class="warnbox" style={{ width: '100%', textAlign: 'start', color: 'inherit' }} onClick={() => setSettings(true)}>⇪ {t('app.backupNag')}</button>}
+      {needBackup && tab === 'today' && <div class="nudge" role="note">
+        <span class="grow">{t('app.backupNag')}</span>
+        <button class="btn" onClick={() => setSettings(true)}>{t('app.backupNow')}</button>
+        <button class="btn ghost" onClick={() => setSetting('backupSnooze', new Date(Date.now() + 7 * 864e5).toISOString())}>{t('app.backupLater')}</button>
+      </div>}
       <main>
         {tab === 'today' && <Today date={date} setDate={setDate} onAdd={m => setAdd(m)} />}
         {tab === 'foods' && <Foods date={date} />}
@@ -110,7 +116,7 @@ function App() {
       </main>
       {tab === 'today' && <button class={'fab' + (fabAway ? ' away' : '')} aria-label={t('app.quickAdd')} onClick={() => setAdd(mealForNow())}>＋</button>}
       <div class="tabs"><nav aria-label={t('app.mainNav')}>
-        {TABS.map(([k, ic]) => <button aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}><span aria-hidden="true">{ic}</span>{t('nav.' + k)}</button>)}
+        {TABS.map(([k, Ic]) => <button aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}><span aria-hidden="true"><Ic /></span>{t('nav.' + k)}</button>)}
       </nav></div>
       {add && <AddSheet date={date} meal={add} startScan={START_ACTION === 'scan'} onClose={() => setAdd(null)} />}
       {quick && <QuickEntry date={date} meal={mealForNow()} onClose={() => setQuick(false)} />}

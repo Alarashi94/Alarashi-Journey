@@ -45,7 +45,7 @@ export function Foods({ date }) {
         {list.map(f => (
           <div class="item">
             <button style={{ all: 'unset', display: 'flex', gap: 12, alignItems: 'center', flex: 1, minWidth: 0, cursor: 'pointer' }} onClick={() => setEdit(f)} aria-label={tr('foods.editAria', { name: f.name })}>
-              <Thumb photoId={f.photoFront} imageUrl={f.imageUrl} category={f.category} />
+              <Thumb photoId={f.photoFront} imageUrl={f.imageUrl} category={f.category} name={f.name} />
               <div class="grow">
                 <div class="ell" dir="auto" style={{ fontWeight: 650 }}>{f.favorite ? '★ ' : ''}{f.name}</div>
                 <div class="ell"><Macro n={f.nutr} per={f.basis.unit === 'serving' ? '/ ' + servingLabel(f.basis.label) : `/ 100 ${U(f.basis.unit)}`} /></div>

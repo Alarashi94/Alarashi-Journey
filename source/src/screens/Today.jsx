@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { useLive, entriesOn, get, profiles, ensureDay, put, all, NO_PLAN } from '../db.js';
 import { totals, sugarBand, fmt, addDays, localDate } from '../calc.js';
 import { Ring, Bar, Thumb, Sheet } from '../ui.jsx';
-import { MEALS, copyMeal, removeEntries, afterChange, toast, mealName } from '../actions.js';
+import { MEALS, copyMeal, removeEntries, afterChange, toast, mealName, mealForNow } from '../actions.js';
 import { t as tr, fmtDate, plural, pl, U } from '../i18n/index.js';
 import { profileName, snapName, entryLabel } from '../labels.js';
 import { messageFor } from '../game.js';
@@ -60,28 +60,37 @@ export function Today({ date, setDate, onAdd }) {
         <button aria-pressed={!day.profileId} onClick={() => switchPlan(NO_PLAN)}>{tr('profile.none')}</button>
       </div>}
 
+      {entries.length ? <>
       <div class="card">
-        <div class="dash">
-          <Ring value={t.kcal.value} target={tg.kcal} />
-          <div class="bars">
-            <Bar label={tr('nut.protein')} value={t.protein.value} target={tg.protein} color="var(--protein)" incomplete={t.protein.incomplete} />
-            <Bar label={tr('nut.carbs')} value={t.carbs.value} target={tg.carbs} color="var(--carbs)" incomplete={t.carbs.incomplete} />
-            <Bar label={tr('nut.fat')} value={t.fat.value} target={tg.fat} color="var(--fat)" incomplete={t.fat.incomplete} />
+          <div class="dash">
+            <Ring value={t.kcal.value} target={tg.kcal} />
+            <div class="bars">
+              <Bar label={tr('nut.protein')} value={t.protein.value} target={tg.protein} color="var(--protein)" incomplete={t.protein.incomplete} />
+              <Bar label={tr('nut.carbs')} value={t.carbs.value} target={tg.carbs} color="var(--carbs)" incomplete={t.carbs.incomplete} />
+              <Bar label={tr('nut.fat')} value={t.fat.value} target={tg.fat} color="var(--fat)" incomplete={t.fat.incomplete} />
+            </div>
           </div>
+          <div class="row between small" style={{ marginTop: 12 }}>
+            <span class="mute">{remaining == null ? tr('today.noTargets') : remaining >= 0 ? tr('today.remaining', { n: fmt(remaining, 0) }) : tr('today.above', { n: fmt(-remaining, 0) })}{t.kcal.incomplete && <span class="inc"> · {tr('today.energyUnknown')}</span>}</span>
+            <span class="mute">{plural(entries.length, tr('today.entries'))}</span>
+          </div>
+          <div class="sugar">
+            {hasSugar && <span class="dot" style={{ background: BAND[band] }} />}
+            <span class="grow">{tr('nut.sugar')} <b><bdi>{t.sugar.incomplete ? '≥ ' : ''}{fmt(t.sugar.value)} {U('g')}</bdi></b>{hasSugar && <> · {tr('band.' + band)}</>}</span>
+  
+          </div>
+          {hasSugar && <div class="tiny dim" style={{ marginTop: 6 }}>{tr('today.sugarLegend', { g: tg.sugarGreen, r: tg.sugarRed })}</div>}
+          {t.sugar.incomplete && <div class="tiny dim" style={{ marginTop: 6 }}>{tr('today.sugarUnknown', { list: entries.filter(e => e.nutr.sugar == null).map(e => e.foodName).join(tr('list.sep')) })}</div>}
         </div>
-        <div class="row between small" style={{ marginTop: 12 }}>
-          <span class="mute">{remaining == null ? tr('today.noTargets') : remaining >= 0 ? tr('today.remaining', { n: fmt(remaining, 0) }) : tr('today.above', { n: fmt(-remaining, 0) })}{t.kcal.incomplete && <span class="inc"> · {tr('today.energyUnknown')}</span>}</span>
-          <span class="mute">{plural(entries.length, tr('today.entries'))}</span>
-        </div>
-        <div class="sugar">
-          {hasSugar && <span class="dot" style={{ background: BAND[band] }} />}
-          <span class="grow">{tr('nut.sugar')} <b><bdi>{t.sugar.incomplete ? '≥ ' : ''}{fmt(t.sugar.value)} {U('g')}</bdi></b>{hasSugar && <> · {tr('band.' + band)}</>}</span>
-          {hasSugar && <bdi class="tiny dim" dir="ltr">&lt;{tg.sugarGreen} · {tg.sugarGreen}–{tg.sugarRed} · &gt;{tg.sugarRed}</bdi>}
-        </div>
-        {t.sugar.incomplete && <div class="tiny dim" style={{ marginTop: 6 }}>{tr('today.sugarUnknown', { list: entries.filter(e => e.nutr.sugar == null).map(e => e.foodName).join(tr('list.sep')) })}</div>}
-      </div>
+      </> : (
+        <div class="card emptyday">
+          <h2 class="h2">{date === today ? tr('today.emptyTitle') : tr('today.noEntries')}</h2>
+          {date === today && <p class="mute" style={{ margin: '4px 0 12px' }}>{tr('today.emptyText')}</p>}
+          <button class="btn primary block" onClick={() => onAdd(mealForNow())}>＋ {tr('today.emptyBtn')}</button>
+          {hasKcal && <p class="tiny dim" style={{ margin: '10px 0 0' }}>{tr('today.emptyTarget', { kcal: fmt(tg.kcal, 0) })}</p>}
+        </div>)}
 
-      {msg && <p class="msg">{msg}</p>}
+      {entries.length > 0 && msg && <p class="msg">{msg}</p>}
 
       {!entries.length && prev.length > 0 && <button class="btn block" style={{ marginTop: 6 }} onClick={() => setRepeat(true)}>↻ {tr('today.repeatDay')} <span class="mute">· <span class="qty">{pl('count.items', prev.length)}</span></span></button>}
       {repeat && <RepeatSheet from={addDays(date, -1)} to={date} prev={prev} existing={entries.length} kcal={prevKcal} unknown={prevUnknown} onClose={() => setRepeat(false)} />}
@@ -103,7 +112,7 @@ export function Today({ date, setDate, onAdd }) {
             <h3><span>{name}</span><span class="k">{list.length ? `${fmt(kc, 0)} ${U('kcal')}` : ''}</span></h3>
             {list.map(e => (
               <button class="entry" onClick={() => setEdit(e)}>
-                <Thumb photoId={e.photoId} imageUrl={e.imageUrl} category={e.quick ? 'Quick' : undefined} />
+                <Thumb photoId={e.photoId} imageUrl={e.imageUrl} category={e.quick ? 'Quick' : undefined} name={e.foodName} />
                 <div class="grow"><div class="n ell" dir="auto">{e.foodName}</div><div class="a ell">{entryLabel(e)}</div></div>
                 <div class="k">{fmt(e.nutr.kcal, 0)}<small>{tr('today.protShort', { n: fmt(e.nutr.protein) })}</small></div>
               </button>

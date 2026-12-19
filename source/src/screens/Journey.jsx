@@ -71,7 +71,7 @@ export function Journey() {
       <h1 class="h1">{tr('nav.journey')}</h1>
       <div class="seg" role="group" aria-label={tr('journey.range')}>{[7, 14, 30, 90].map(r => <button aria-pressed={range === r} onClick={() => setRange(r)}>{pl('journey.days', r)}</button>)}</div>
       <div class="card">
-        <div class="row between"><h2 class="h2">{tr('nut.kcal')}</h2><span class="small mute">{tr('journey.avgKcal', { avg: fmt(avg('kcal'), 0), n: logged.length, range })}</span></div>
+        <div class="row between"><h2 class="h2">{tr('nut.kcal')}</h2><span class="small mute">{tr('journey.avgKcal', { avg: fmt(avg('kcal'), 0), n: logged.length, range: pl('journey.days', range) })}</span></div>
         <BarsChart days={rows} k="kcal" color="var(--primary)" targetKey="kcal" />
         <div class="legend"><span><i style={{ background: 'var(--primary)' }} />{tr('journey.logged')}</span><span><i style={{ background: 'var(--ink)', opacity: .55 }} />{tr('journey.target')}</span><span><i style={{ background: 'var(--line)' }} />{tr('journey.notLogged')}</span></div>
         <p class="tiny dim">{tr('journey.avgHint')}</p>

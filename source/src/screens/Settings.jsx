@@ -54,7 +54,7 @@ export function Settings({ onClose }) {
           return (<button class="entry" onClick={() => setEditP({ ...p })}>
             <div class="grow"><div class="n" dir="auto">{profileName(p)}</div>
               <div class="a">{planSummary(p)}</div>
-              {full && Math.abs(mk - p.kcal) >= 1 && <div class="tiny" style={{ color: 'var(--warn-ink)' }}>{tr('settings.macroMismatch', { mk: fmt(mk, 0), kcal: p.kcal })}</div>}
+              {full && p.kcal > 0 && Math.abs(mk - p.kcal) / p.kcal >= 0.05 && <div class="tiny" style={{ color: 'var(--warn-ink)' }}>{tr('settings.macroMismatch', { mk: fmt(mk, 0), kcal: p.kcal })}</div>}
               {!!p.weekdays?.length && <div class="tiny dim">{tr('settings.defaultOn', { days: p.weekdays.map(WD).join(tr('list.sep')) })}</div>}
             </div><span class="mute flip">›</span></button>);
         })}
@@ -113,7 +113,7 @@ function planSummary(p) {
   const v = (x, u) => (typeof x === 'number' ? `${x} ${U(u)}` : '–');
   const sugar = typeof p.sugarGreen === 'number' && typeof p.sugarRed === 'number';
   return <>{`${v(p.kcal, 'kcal')} · ${tr('abbr.p')} ${v(p.protein, 'g')} · ${tr('abbr.c')} ${v(p.carbs, 'g')} · ${tr('abbr.f')} ${v(p.fat, 'g')}`}
-    {sugar && <> · {tr('nut.sugar')} <bdi dir="ltr">&lt;{p.sugarGreen} / &gt;{p.sugarRed}</bdi> {U('g')}</>}</>;
+    {sugar && <> · {tr('nut.sugar')} <bdi dir="ltr">{p.sugarGreen}–{p.sugarRed}</bdi> {U('g')}</>}</>;
 }
 
 /** Create or edit a nutrition plan. Every value is optional; empty stays "no target", never 0. */

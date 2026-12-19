@@ -28,15 +28,21 @@ export function Sheet({ title, onClose, children, full, actions }) {
   );
 }
 
-const CAT_ICON = { Meat: '🍗', Fish: '🐟', Dairy: '🧀', Eggs: '🥚', 'Carbs & grains': '🍚', Sauces: '🥫', 'Ready meals': '🍕', Beverages: '🥤', Quick: '⚡', Snacks: '🍫', Fruit: '🍎', Vegetables: '🥦', Recipe: '🍲' };
-export const catIcon = c => CAT_ICON[c] || '🍽️';
+// No photo: the food's own initial on a soft category tint — never a guessed food picture (a banana is not 🍎).
+const CAT_HUE = { Meat: 8, Fish: 200, Dairy: 215, Eggs: 45, 'Carbs & grains': 35, Sauces: 20, 'Ready meals': 280, Beverages: 190, Snacks: 330, Fruit: 95, Vegetables: 130, Recipe: 260, Other: 220 };
+const initial = n => { const m = String(n || '').trim().match(/[\p{L}\p{N}]/u); return m ? m[0].toLocaleUpperCase() : '•'; };
+export function Monogram({ name, category }) {
+  if (category === 'Quick') return <span class="mono quick">⚡</span>;
+  const h = CAT_HUE[category] ?? 220;
+  return <span class="mono" style={{ '--h': h }}>{initial(name)}</span>;
+}
 
-export function Thumb({ photoId, imageUrl, category, lg }) {
+export function Thumb({ photoId, imageUrl, category, name, lg }) {
   const [u, setU] = useState(null);
   const [bad, setBad] = useState(false);
   useEffect(() => { let a = true; photoURL(photoId).then(x => a && setU(x)); return () => { a = false; }; }, [photoId]);
   const src = u || (!bad && imageUrl && /^https:\/\//.test(imageUrl) ? imageUrl : null);
-  return <div class={'thumb' + (lg ? ' lg' : '')} aria-hidden="true">{src ? <img src={src} alt="" loading="lazy" referrerpolicy="no-referrer" onError={() => setBad(true)} /> : catIcon(category)}</div>;
+  return <div class={'thumb' + (lg ? ' lg' : '')} aria-hidden="true">{src ? <img src={src} alt="" loading="lazy" referrerpolicy="no-referrer" onError={() => setBad(true)} /> : <Monogram name={name} category={category} />}</div>;
 }
 
 export function Ring({ value, target, size = 150 }) {

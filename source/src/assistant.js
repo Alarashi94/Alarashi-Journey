@@ -3,6 +3,7 @@
 // balancing energy, protein, carbs and fat together. Going over a target costs more than staying under.
 import { nutrientsFor } from './calc.js';
 import { t } from './i18n/index.js';
+import { parsePortion } from './units.js';
 
 export const KEYS = ['kcal', 'protein', 'carbs', 'fat'];
 const FLOOR = { kcal: 150, protein: 15, carbs: 15, fat: 6 };   // scale for tiny remaining amounts
@@ -16,6 +17,24 @@ export function remaining(target, consumed) {
 }
 
 export const eligible = f => !f.archived && f.basis?.qty > 0 && KEYS.every(k => f.nutr?.[k] != null) && f.nutr.kcal > 0;
+
+const WHOLE = new Set(['piece', 'slice', 'bar', 'can', 'bottle', 'pot', 'pack', 'plate', 'glass']);
+/** The food's usual amount in its base unit: default portion, else one serving. 0 = unknown (no preference applied). */
+export function usualAmount(f) {
+  const p = (f.portions || []).find(x => x.isDefault && x.unit === f.basis.unit && x.qty > 0) || (f.portions || []).find(x => x.unit === f.basis.unit && x.qty > 0);
+  if (p) return p.qty;
+  return f.basis.unit === 'serving' ? 1 : 0;
+}
+
+/** Name an option by what is actually in it: the two foods that bring the most energy. */
+export const optionName = (r, sep = ' + ', n = 2) => r.items.slice().sort((a, b) => (b.nutr.kcal || 0) - (a.nutr.kcal || 0)).slice(0, n).map(x => x.food.name).join(sep);
+/** Distinct names for a set of options: add foods until every name differs. */
+export function optionNames(results, sep = ' + ') {
+  for (let n = 2; n <= 4; n++) {
+    const names = results.map(r => optionName(r, sep, n));
+    if (new Set(names).size === names.length || n === 4) return names;
+  }
+}
 
 /** Quantity range in the food's base unit, plus rounding step. */
 export function bounds(f) {
@@ -36,7 +55,12 @@ function makeObjective(rem, items) {
       const r = (s - rem[k]) / scale[k];
       pen += r < 0 ? r * r : (OVER * r) * (OVER * r);
     }
-    for (let i = 0; i < items.length; i++) pen += 0.01 * qs[i] / items[i].b.max;   // prefer smaller amounts
+    for (let i = 0; i < items.length; i++) {
+      pen += 0.01 * qs[i] / items[i].b.max;   // prefer smaller amounts
+      // Practical amounts: a gentle cost beyond ~2× the food's usual portion (a preference, not a limit — the user can still set any amount).
+      const c = items[i].usual;
+      if (c > 0 && qs[i] > 2 * c) { const x = qs[i] / c - 2; pen += 0.12 * x * x; }
+    }
     return pen;
   };
 }
@@ -92,7 +116,7 @@ function explain(rem, st) {
 
 /** Build a result for a fixed set of foods. `locked` maps index → base quantity the user set. */
 export function solve(rem, foods, locked = {}) {
-  let items = foods.map(f => ({ f, b: bounds(f), v: perUnit(f) }));
+  let items = foods.map(f => ({ f, b: bounds(f), v: perUnit(f), usual: usualAmount(f) }));
   let lockedIdx = { ...locked };
   const obj = makeObjective(rem, items);
   let qs = optimize(obj, items, lockedIdx);
@@ -100,7 +124,9 @@ export function solve(rem, foods, locked = {}) {
   const grid = items.map(it => {
     const fits = (it.f.portions || []).filter(x => x.unit === it.b.unit && x.qty > 0);
     const p = fits.find(x => x.isDefault) || fits[0];   // the user's default portion first
-    return p ? { step: p.qty / 2, min: p.qty / 2, portion: p } : { step: it.b.step, min: it.b.min };
+    if (!p) return { step: it.b.step, min: it.b.min };
+    const whole = WHOLE.has(parsePortion(p.name)?.unit);   // pieces, slices, cans… come in whole units
+    return whole ? { step: p.qty, min: p.qty, portion: p } : { step: p.qty / 2, min: p.qty / 2, portion: p };
   });
   const snap = (i, q) => { const g = grid[i]; if (q < g.min * 0.6) return 0; return Math.min(items[i].b.max + (g.portion ? g.portion.qty : 0), Math.max(g.min, Math.round(q / g.step) * g.step)); };
   let q2 = qs.map((q, i) => lockedIdx[i] != null ? lockedIdx[i] : snap(i, q));
