@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { photoURL } from './db.js';
 import { fmt, parseNum } from './calc.js';
 import { useBackLayer } from './nav.js';
-import { t as tr, U } from './i18n/index.js';
+import { t as tr, U, decStr } from './i18n/index.js';
 
 export function Sheet({ title, onClose, children, full, actions }) {
   const ref = useRef();
@@ -28,15 +28,21 @@ export function Sheet({ title, onClose, children, full, actions }) {
   );
 }
 
-const CAT_ICON = { Meat: '🍗', Fish: '🐟', Dairy: '🧀', Eggs: '🥚', 'Carbs & grains': '🍚', Sauces: '🥫', 'Ready meals': '🍕', Beverages: '🥤', Quick: '⚡', Snacks: '🍫', Fruit: '🍎', Vegetables: '🥦', Recipe: '🍲' };
-export const catIcon = c => CAT_ICON[c] || '🍽️';
+// No photo: the food's own initial on a soft category tint — never a guessed food picture (a banana is not 🍎).
+const CAT_HUE = { Meat: 8, Fish: 200, Dairy: 215, Eggs: 45, 'Carbs & grains': 35, Sauces: 20, 'Ready meals': 280, Beverages: 190, Snacks: 330, Fruit: 95, Vegetables: 130, Recipe: 260, Other: 220 };
+const initial = n => { const m = String(n || '').trim().match(/[\p{L}\p{N}]/u); return m ? m[0].toLocaleUpperCase() : '•'; };
+export function Monogram({ name, category }) {
+  if (category === 'Quick') return <span class="mono quick">⚡</span>;
+  const h = CAT_HUE[category] ?? 220;
+  return <span class="mono" style={{ '--h': h }}>{initial(name)}</span>;
+}
 
-export function Thumb({ photoId, imageUrl, category, lg }) {
+export function Thumb({ photoId, imageUrl, category, name, lg }) {
   const [u, setU] = useState(null);
   const [bad, setBad] = useState(false);
   useEffect(() => { let a = true; photoURL(photoId).then(x => a && setU(x)); return () => { a = false; }; }, [photoId]);
   const src = u || (!bad && imageUrl && /^https:\/\//.test(imageUrl) ? imageUrl : null);
-  return <div class={'thumb' + (lg ? ' lg' : '')} aria-hidden="true">{src ? <img src={src} alt="" loading="lazy" referrerpolicy="no-referrer" onError={() => setBad(true)} /> : catIcon(category)}</div>;
+  return <div class={'thumb' + (lg ? ' lg' : '')} aria-hidden="true">{src ? <img src={src} alt="" loading="lazy" referrerpolicy="no-referrer" onError={() => setBad(true)} /> : <Monogram name={name} category={category} />}</div>;
 }
 
 export function Ring({ value, target, size = 150 }) {
@@ -50,7 +56,7 @@ export function Ring({ value, target, size = 150 }) {
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--card2)" stroke-width="12" />
 {p > 0 && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round"
           stroke-dasharray={`${Math.min(1, p) * C} ${C}`} style={{ transition: 'stroke-dasharray .4s ease' }} />}
-        {over && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--xp)" stroke-width="12" stroke-linecap="round" stroke-dasharray={`${Math.min(1, p - 1) * C} ${C}`} opacity=".9" />}
+        {over && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--over)" stroke-width="12" stroke-linecap="round" stroke-dasharray={`${Math.min(1, p - 1) * C} ${C}`} />}
       </svg>
       <div class="c"><div><b>{fmt(value, 0)}</b><small>{has ? tr('ring.of', { target: fmt(target, 0) }) : tr('ring.today')}</small></div></div>
     </div>
@@ -72,8 +78,8 @@ export function Bar({ label, value, target, color, unit = 'g', incomplete }) {
 
 /** Numeric input that accepts decimal comma; empty = unknown (null). */
 export function NumIn({ value, onChange, placeholder = '–', warn, label, unit, step }) {
-  const [txt, setTxt] = useState(value == null ? '' : String(value).replace('.', ','));
-  useEffect(() => { const cur = parseNum(txt); if (cur !== value) setTxt(value == null ? '' : String(value).replace('.', ',')); }, [value]);
+  const [txt, setTxt] = useState(decStr(value));
+  useEffect(() => { const cur = parseNum(txt); if (cur !== value) setTxt(decStr(value)); }, [value]);
   return (
     <label class="f"><span>{label}{unit ? ` (${U(unit)})` : ''}</span>
       <input class={'in' + (warn ? ' warn' : '')} inputMode="decimal" placeholder={placeholder} value={txt} step={step}

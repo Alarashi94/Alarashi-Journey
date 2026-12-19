@@ -48,6 +48,26 @@ BarcodeDetector (Chrome on Android); product lookup uses the Open Food Facts API
 
 `.github/workflows/pages.yml` can build and publish automatically if you push the source instead.
 
+## What's new in v0.6
+
+**Easier to read, in both languages.** Amounts stay in the right order in Arabic ("1½ × 2 EL" now reads as
+"3 tablespoons" / «3 ملاعق كبيرة»), numbers follow a new *Number format* setting (like my phone / 1,234.5 / 1.234,5),
+and light-theme colours, tab labels and hints now meet contrast guidelines. Text uses Inter (Latin) and El Messiri (Arabic).
+
+**Safer controls.** Switching a day's plan, repeating yesterday, "Same as yesterday" and removing a Balance item can all
+be undone from the message that appears. "Repeat yesterday" shows a preview first and only ever adds entries.
+Remove buttons are larger and set apart. The + button moves out of the way while you scroll.
+
+**Calmer everyday screens.** An empty day shows one clear "Log your first meal" step instead of empty charts.
+The backup reminder can be postponed for a week. Foods show a letter badge in their category colour, tabs use
+simple line icons, and Balance options are named after the foods they suggest and avoid unusual amounts.
+Error messages now say what to do next.
+
+**Product comparison.** In *My foods*, tap **Compare**, choose two or three products and compare them per 100 g/ml,
+per saved portion or per package — side by side, including protein per 100 kcal. Pick what matters to you
+(protein, fibre, sugars, salt, energy or your own targets) and get a few plain facts. There is no score and no
+"winner": unknown values stay unknown (never zero), g and ml are never mixed, and nothing is saved or changed.
+
 ## What's new in v0.5
 
 **Ready for independent family use.** A new install no longer inherits anyone's numbers: it starts with no plans

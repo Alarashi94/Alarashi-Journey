@@ -136,7 +136,7 @@ export function FoodEditor({ food: init, onClose, onSaved }) {
           <b>{isNew ? tr('dup.haveIt') : tr('dup.possible')}</b>
           {similar.map(s => (
             <div class="row" style={{ marginTop: 8 }}>
-              <Thumb photoId={s.food.photoFront} imageUrl={s.food.imageUrl} category={s.food.category} />
+              <Thumb photoId={s.food.photoFront} imageUrl={s.food.imageUrl} category={s.food.category} name={s.food.name} />
               <div class="grow"><div class="ell" dir="auto" style={{ fontWeight: 650 }}>{s.food.name}{s.food.archived ? ' ' + tr('dup.archived') : ''}</div>
                 <div class="tiny mute">{tr('why.' + s.why)} · {fmt(s.food.nutr.kcal, 1)} {U('kcal')} · {tr('abbr.p')} {fmt(s.food.nutr.protein)}</div></div>
               <button class="btn" onClick={() => setMerge({ target: s.food })}>{tr('merge.btn')}</button>

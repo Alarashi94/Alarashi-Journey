@@ -1,5 +1,6 @@
 // Display helpers: stored data keeps stable English IDs/values; the UI shows them in the current language.
-import { t, U } from './i18n/index.js';
+import { t, U, iso } from './i18n/index.js';
+import { portionLabel, portionAmount, parseCount, stripIso } from './units.js';
 import { fmt } from './calc.js';
 
 const STD_PROFILE = { rest: 'Rest Day', workout: 'Workout Day' };
@@ -15,6 +16,10 @@ export const CATEGORY_IDS = CATS;
 export function entryLabel(e) {
   if (e.quick) return t('quick.label');
   const a = e.amount;
-  if (a && (a.unit === 'g' || a.unit === 'ml')) return `${fmt(a.qty, 1)} ${U(a.unit)}`;
-  return e.label;
+  if (a && (a.unit === 'g' || a.unit === 'ml')) return iso(`${fmt(a.qty, 1)} ${U(a.unit)}`);
+  // Stored labels ("1 Stück", "1½ × 2 EL") are re-rendered when they are pure built-in units; custom names stay as typed.
+  const l = stripIso(e.label);
+  const m = l.match(/^(.+?) × (.+)$/);
+  if (m && isFinite(parseCount(m[1]))) return iso(portionAmount(m[2], parseCount(m[1])));
+  return iso(portionLabel(l));
 }

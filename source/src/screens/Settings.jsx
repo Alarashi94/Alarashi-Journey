@@ -4,7 +4,7 @@ import { useLive, profiles, put, del, getSetting, setSetting, all, uid } from '.
 import { macroKcal, fmt } from '../calc.js';
 import { makeBackup, download, readBackup, restoreBackup, markBackedUp } from '../backup.js';
 import { toast } from '../actions.js';
-import { t as tr, U, getLang, applyLang, fmtDateTime } from '../i18n/index.js';
+import { t as tr, U, getLang, applyLang, fmtDateTime, setNumberFormat } from '../i18n/index.js';
 import { profileName } from '../labels.js';
 
 const WD = i => tr('wd.' + i);
@@ -12,7 +12,7 @@ const WD = i => tr('wd.' + i);
 export function Settings({ onClose }) {
   const data = useLive(async () => ({
     ps: await profiles(), gam: await getSetting('gamification', true), wt: await getSetting('weightTracking', false), theme: await getSetting('theme', 'dark'),
-    last: await getSetting('lastBackup', null), language: await getSetting('language', 'en'), persisted: await getSetting('persisted', false), counts: { foods: (await all('foods')).length, entries: (await all('entries')).length }
+    last: await getSetting('lastBackup', null), language: await getSetting('language', 'en'), numberFormat: await getSetting('numberFormat', 'auto'), persisted: await getSetting('persisted', false), counts: { foods: (await all('foods')).length, entries: (await all('entries')).length }
   }), []);
   const [editP, setEditP] = useState(null);
   const [restore, setRestore] = useState(null);
@@ -37,6 +37,12 @@ export function Settings({ onClose }) {
           <button aria-pressed={getLang() === 'ar'} onClick={() => setLanguage('ar')} lang="ar" style={{ fontFamily: "'El Messiri', var(--font)" }}>العربية</button>
         </div>
         <p class="tiny dim">{tr('settings.languageHint')}</p>
+        <h3 class="h2" style={{ marginTop: 14, fontSize: 16 }}>{tr('settings.numbers')}</h3>
+        <div class="seg" role="group" aria-label={tr('settings.numbers')} style={{ marginTop: 8 }}>
+          {[['auto', tr('settings.numbersAuto')], ['en', '1,234.5'], ['de', '1.234,5']].map(([v, l]) =>
+            <button aria-pressed={data.numberFormat === v} onClick={async () => { await setSetting('numberFormat', v); setNumberFormat(v); }} dir="ltr">{l}</button>)}
+        </div>
+        <p class="tiny dim">{tr('settings.numbersHint')}</p>
       </div>
 
       <div class="card">
@@ -48,7 +54,7 @@ export function Settings({ onClose }) {
           return (<button class="entry" onClick={() => setEditP({ ...p })}>
             <div class="grow"><div class="n" dir="auto">{profileName(p)}</div>
               <div class="a">{planSummary(p)}</div>
-              {full && Math.abs(mk - p.kcal) >= 1 && <div class="tiny" style={{ color: 'var(--yellow)' }}>{tr('settings.macroMismatch', { mk: fmt(mk, 0), kcal: p.kcal })}</div>}
+              {full && p.kcal > 0 && Math.abs(mk - p.kcal) / p.kcal >= 0.05 && <div class="tiny" style={{ color: 'var(--warn-ink)' }}>{tr('settings.macroMismatch', { mk: fmt(mk, 0), kcal: p.kcal })}</div>}
               {!!p.weekdays?.length && <div class="tiny dim">{tr('settings.defaultOn', { days: p.weekdays.map(WD).join(tr('list.sep')) })}</div>}
             </div><span class="mute flip">›</span></button>);
         })}
@@ -107,7 +113,7 @@ function planSummary(p) {
   const v = (x, u) => (typeof x === 'number' ? `${x} ${U(u)}` : '–');
   const sugar = typeof p.sugarGreen === 'number' && typeof p.sugarRed === 'number';
   return <>{`${v(p.kcal, 'kcal')} · ${tr('abbr.p')} ${v(p.protein, 'g')} · ${tr('abbr.c')} ${v(p.carbs, 'g')} · ${tr('abbr.f')} ${v(p.fat, 'g')}`}
-    {sugar && <> · {tr('nut.sugar')} <bdi dir="ltr">&lt;{p.sugarGreen} / &gt;{p.sugarRed}</bdi> {U('g')}</>}</>;
+    {sugar && <> · {tr('nut.sugar')} <bdi dir="ltr">{p.sugarGreen}–{p.sugarRed}</bdi> {U('g')}</>}</>;
 }
 
 /** Create or edit a nutrition plan. Every value is optional; empty stays "no target", never 0. */

@@ -49,3 +49,13 @@ describe('assistant', () => {
     expect(s.results.length).toBeGreaterThan(0); expect(ms).toBeLessThan(3000);
   });
 });
+
+import { optionNames } from '../src/assistant.js';
+describe('option names', () => {
+  it('are built from the foods and always distinct', () => {
+    const r = names => ({ items: names.map((n, i) => ({ food: { name: n }, nutr: { kcal: 100 - i } })) });
+    const out = optionNames([r(['Rice', 'Lentils', 'Banana']), r(['Rice', 'Lentils', 'Hummus']), r(['Lentils', 'Banana'])]);
+    expect(new Set(out).size).toBe(3);
+    expect(out[2]).toBe('Lentils + Banana');
+  });
+});

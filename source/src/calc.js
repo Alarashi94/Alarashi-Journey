@@ -1,5 +1,6 @@
 // Pure nutrition maths — no DOM, no storage. Covered by tests/calc.test.js.
-import { t, numLocale, U, pl } from './i18n/index.js';
+import { t, numLocale, U, pl, iso } from './i18n/index.js';
+import { portionLabel, portionAmount, niceCount } from './units.js';
 
 export const NUTRIENTS = ['kcal', 'protein', 'carbs', 'fat', 'sugar', 'satFat', 'fiber', 'salt'];
 export const CORE = ['kcal', 'protein', 'carbs', 'fat', 'sugar'];
@@ -112,22 +113,22 @@ export function fmt(v, dp) {
 
 /** Human amount label: "2 × 1 wrap (62 g)", "250 g", "½ × 1 cup". Portion names are the user's own and stay as typed. */
 /** Serving name for display: the built-in defaults ("1 serving" / "1 portion") follow the language; names the user typed stay as typed. */
-export const servingLabel = l => (!l || /^1 (serving|portion)$/i.test(l.trim()) ? t('unit.serving1') : l);
+export const servingLabel = l => (!l || /^1 (serving|portion)$/i.test(l.trim()) ? t('unit.serving1') : portionLabel(l));
 
 export function amountLabel(food, amount) {
   const q = amount.qty;
-  const nice = q === 0.5 ? '½' : q === 1.5 ? '1½' : q === 0.25 ? '¼' : fmt(q, 2);
+  const nice = niceCount(q);
+  // Always one bidi-isolated run, so "1 Stück (120 g)" can never be torn apart inside Arabic text.
   if (amount.unit.startsWith('portion:')) {
     const p = (food.portions || []).find(x => 'portion:' + x.id === amount.unit);
-    const name = p ? p.name : t('unit.portion');
-    return q === 1 ? name : `${nice} × ${name}`;
+    return iso(p ? portionAmount(p.name, q) : (q === 1 ? t('unit.portion') : `${nice} × ${t('unit.portion')}`));
   }
   if (amount.unit === 'serving') {
-    const l = food.basis.label ? servingLabel(food.basis.label) : '';
-    if (l) return q === 1 ? l : `${nice} × ${l}`;
-    return q === 1 ? t('unit.serving1') : pl('unit.servings', q, nice);
+    const l = food.basis.label ? food.basis.label : '';
+    if (l && !/^1 (serving|portion)$/i.test(l.trim())) return iso(portionAmount(l, q));
+    return iso(q === 1 ? t('unit.serving1') : pl('unit.servings', q, nice));
   }
-  return `${fmt(q, 1)} ${U(amount.unit)}`;
+  return iso(`${fmt(q, 1)} ${U(amount.unit)}`);
 }
 
 /** Recipe: sum ingredient nutrients, divide by yield. yieldUnit 'serving' or 'g'. */

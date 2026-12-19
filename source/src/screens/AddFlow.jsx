@@ -4,7 +4,8 @@ import { nutrientsFor, fmt, amountLabel, servingLabel } from '../calc.js';
 import { Sheet, Thumb } from '../ui.jsx';
 import { MEALS, logFood, defaultAmount, updateEntry, deleteEntry, logCombo, toast, portionHint, acceptHint, dismissHint } from '../actions.js';
 import { QuickEntry } from './QuickEntry.jsx';
-import { t as tr, U, plural } from '../i18n/index.js';
+import { t as tr, U, plural, decStr } from '../i18n/index.js';
+import { portionLabel } from '../units.js';
 import { entryLabel } from '../labels.js';
 import { FoodEditor } from './FoodEditor.jsx';
 import { Scanner } from './Scanner.jsx';
@@ -62,7 +63,7 @@ export function AddSheet({ date, meal: meal0, onClose, startScan }) {
       <div class={'frow' + (isOpen ? ' open' : '')} key={f.id}>
         <div class="fhead">
           <button class="fmain" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : f.id)}>
-            <Thumb photoId={f.photoFront} imageUrl={f.imageUrl} category={f.category} />
+            <Thumb photoId={f.photoFront} imageUrl={f.imageUrl} category={f.category} name={f.name} />
             <span class="grow"><span class="fname ell" dir="auto">{f.favorite ? '★ ' : ''}{f.name}</span>
               <span class="tiny mute ell">{[f.brand || f.retailer, `${fmt(f.nutr.kcal, 0)} ${U('kcal')} / ${f.basis.unit === 'serving' ? (servingLabel(f.basis.label)) : '100 ' + U(f.basis.unit)}`].filter(Boolean).join(' · ')}</span></span>
           </button>
@@ -144,7 +145,7 @@ function NotFound({ code, failed, onClose, onPick, onCreate, onQuick }) {
         {Array.isArray(res) && !res.length && <div class="tiny dim" style={{ marginTop: 6 }}>{tr('nf.nothing')}</div>}
         {Array.isArray(res) && res.map(p => (
           <button class="entry" onClick={() => onPick(p)}>
-            <Thumb imageUrl={p.imageUrl} category={p.category} />
+            <Thumb imageUrl={p.imageUrl} category={p.category} name={p.name} />
             <span class="grow" style={{ minWidth: 0 }}><span class="ell" dir="auto" style={{ display: 'block', fontWeight: 650 }}>{p.name}</span>
               <span class="tiny mute">{[p.brand, p.nutr.kcal != null ? `${fmt(p.nutr.kcal, 0)} ${U('kcal')}/100 ${U(p.basis.unit)}` : tr('nf.noValues')].filter(Boolean).join(' · ')}</span></span>
             <span class="mute flip">›</span></button>))}
@@ -163,7 +164,7 @@ export function PortionPicker({ food, initial, onAdd, buttonLabel, meal }) {
   const [qty, setQty] = useState(initial.qty);
   const r = nutrientsFor(food, { qty, unit });
   const units = [
-    ...(food.portions || []).map(p => ['portion:' + p.id, p.name]),
+    ...(food.portions || []).map(p => ['portion:' + p.id, portionLabel(p.name)]),
     food.basis.unit === 'serving' ? ['serving', servingLabel(food.basis.label)] : [food.basis.unit, tr('picker.' + food.basis.unit)]
   ];
   const isMass = unit === 'g' || unit === 'ml';
@@ -179,7 +180,7 @@ export function PortionPicker({ food, initial, onAdd, buttonLabel, meal }) {
       {!isMass && <div class="chips" role="group" aria-label={tr('picker.howMany')}>{[0.5, 1, 1.5, 2, 3].map(x => <button class="chip" dir="ltr" aria-pressed={qty === x} onClick={() => setQty(x)}>{x === 0.5 ? '½' : x === 1.5 ? '1½' : x}×</button>)}</div>}
       <div class="stepper">
         <button aria-label={tr('btn.less')} onClick={() => setQty(Math.max(step, +(qty - step).toFixed(2)))}>−</button>
-        <input class="in" inputMode="decimal" aria-label={isMass ? tr('picker.amountIn', { unit: U(unit) }) : tr('picker.portions')} value={String(qty).replace('.', ',')}
+        <input class="in" inputMode="decimal" aria-label={isMass ? tr('picker.amountIn', { unit: U(unit) }) : tr('picker.portions')} value={decStr(qty)}
           onInput={e => { const v = parseFloat(e.currentTarget.value.replace(',', '.')); if (v > 0) setQty(v); }} />
         <button aria-label={tr('btn.more')} onClick={() => setQty(+(qty + step).toFixed(2))}>＋</button>
         <span class="mute small" style={{ minWidth: 54 }}>{isMass ? U(unit) : '×'}</span>
@@ -209,7 +210,7 @@ export function PortionSheet({ food, date, meal: meal0, onClose }) {
 }
 
 const FoodHead = ({ food }) => (
-  <div class="row" style={{ marginBottom: 8 }}><Thumb photoId={food.photoFront} imageUrl={food.imageUrl} category={food.category} lg />
+  <div class="row" style={{ marginBottom: 8 }}><Thumb photoId={food.photoFront} imageUrl={food.imageUrl} category={food.category} name={food.name} lg />
     <div class="grow"><div style={{ fontWeight: 700, fontSize: 17 }} dir="auto">{food.name}</div><div class="tiny mute">{[food.brand, food.retailer].filter(Boolean).join(' · ')}</div></div></div>
 );
 

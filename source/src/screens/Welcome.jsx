@@ -42,6 +42,7 @@ export function Welcome({ onClose }) {
           </div>
           <div class="infobox small">🔒 {tr('welcome.privacy')}</div>
           <button class="btn primary block" style={{ marginTop: 14 }} onClick={() => setStep(2)}>{tr('welcome.next')}</button>
+          <button class="btn ghost block" style={{ marginTop: 8 }} onClick={finish}>{tr('welcome.skip')}</button>
         </>}
         {step === 2 && <>
           <h2 class="h1" style={{ marginTop: 4 }}>{tr('welcome.targetsTitle')}</h2>
