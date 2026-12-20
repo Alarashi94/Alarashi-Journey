@@ -1,6 +1,6 @@
 # Academy illustration manifest
 
-All Academy artwork is **original vector illustration written as code** for Alarashi Journey (formerly NutriQuest) (`src/academy/art.jsx`).
+All Academy artwork is **original vector illustration written as code** for Alarashi Journey (`src/academy/art.jsx`).
 No stock images, no generated raster images, no scraped supermarket or third-party artwork, no trademarks,
 no photos of people. Each picture is inline SVG: it ships inside the app bundle, makes no network requests,
 works offline after the first visit and adapts to light/dark theme where a panel colour is used.

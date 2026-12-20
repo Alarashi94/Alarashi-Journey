@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build the app from source/ and replace the published site files in the repository root.
-# Keeps: .git, source/, README.md, .nojekyll and any other path listed in KEEP.
+# Keeps .git, source/ and the root documents listed in KEEP; everything else in the root is replaced by dist/.
 set -eu
 cd "$(dirname "$0")/.."            # source/
 node scripts/notices.mjs
@@ -8,7 +8,7 @@ node scripts/legal-docs.mjs
 npm test
 npm run build
 ROOT=..
-KEEP=".git source README.md LICENSE.md PRIVACY.md DISCLAIMER.md .nojekyll .gitignore"
+KEEP=".git source README.md CHANGELOG.md LICENSE.md PRIVACY.md DISCLAIMER.md .nojekyll .gitignore"
 for f in "$ROOT"/* "$ROOT"/.[!.]*; do
   [ -e "$f" ] || continue
   name=$(basename "$f")

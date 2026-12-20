@@ -1,4 +1,19 @@
 node_modules/
 dist/
+coverage/
 *.log
 .env
+.env.*
+# Personal data must never be committed (backups, exports, spreadsheets, photos)
+*-backup-*.json
+*.xlsx
+*.xls
+/private/
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.bak
+*.old
+*.swp
+.vscode/
+.idea/

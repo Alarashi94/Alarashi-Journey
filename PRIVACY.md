@@ -1,6 +1,6 @@
 # Datenschutzerklärung · Privacy notice · بيان الخصوصية
 
-_Alarashi Journey (formerly NutriQuest) · last updated 2026-12-19. Generated from `source/src/legal.js`; the same text is shown in the app under Settings → Legal & Privacy. The German version is the primary one._
+_Alarashi Journey · last updated 2026-12-19. Generated from `source/src/legal.js`; the same text is shown in the app under Settings → Legal & Privacy. The German version is the primary one._
 
 ## Datenschutzerklärung
 

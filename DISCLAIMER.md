@@ -1,6 +1,6 @@
 # Bildungshinweise · Educational disclaimer · إيضاح بشأن المحتوى التثقيفي
 
-_Alarashi Journey (formerly NutriQuest) · last updated 2026-12-19. Generated from `source/src/legal.js`; the same text is shown in the app under Settings → Legal & Privacy._
+_Alarashi Journey · last updated 2026-12-19. Generated from `source/src/legal.js`; the same text is shown in the app under Settings → Legal & Privacy._
 
 ## Bildungshinweise
 
@@ -42,7 +42,7 @@ The Academy chapters were checked against their sources; they have not been revi
 
 Diese Anwendung ist ein unabhängiges, nicht kommerzielles Hobbyprojekt für den persönlichen und familiären Gebrauch. Es werden keine Einnahmen durch Werbung, Abonnements oder Zahlungen erzielt. Es besteht keine Verbindung zu kommerziellen Ernährungs-Apps, Lebensmittelherstellern, Supermärkten oder medizinischen Einrichtungen. Für Inhalte und Komponenten Dritter gelten die jeweiligen Rechte und Lizenzbedingungen.
 
-Alarashi Journey hieß bis Version 0.7.0 „NutriQuest“. Die Webadresse ist unverändert geblieben, damit bestehende Installationen und Daten weiter funktionieren.
+Bestehende Einträge und Sicherungen bleiben mit jeder neuen Version kompatibel.
 
 ### Urheberrecht
 
@@ -56,7 +56,7 @@ Alarashi Journey hieß bis Version 0.7.0 „NutriQuest“. Die Webadresse ist un
 
 This application is an independent, non-commercial hobby project developed for personal and family use. It does not generate revenue through advertising, subscriptions or payments. It is not affiliated with any commercial nutrition tracking service, food manufacturer, supermarket or medical institution. Third-party resources remain subject to their respective rights and licence terms.
 
-Alarashi Journey was called “NutriQuest” up to version 0.7.0. The web address has not changed, so existing installations and data keep working.
+Your existing records and backups remain compatible with every new version.
 
 ### Copyright
 
@@ -72,7 +72,7 @@ Alarashi Journey was called “NutriQuest” up to version 0.7.0. The web addres
 
 هذا التطبيق مشروع شخصي مستقل، طُوّر كهواية للاستخدام الفردي والعائلي، دون إعلانات أو اشتراكات أو مدفوعات. ولا يتبع لأي خدمة تجارية لتتبّع التغذية أو جهة طبية أو شركة أغذية أو متجر. وتظلّ حقوق المواد والمكوّنات التابعة للغير خاضعة لشروطها وتراخيصها الخاصة.
 
-كان اسم «آل رشي» حتى الإصدار 0.7.0 هو «NutriQuest». ولم يتغيّر عنوان الموقع، كي تبقى التثبيتات الحالية والبيانات تعمل كما هي.
+تبقى سجلاتك ونسخك الاحتياطية الحالية متوافقة مع كل إصدار جديد.
 
 ### حقوق النشر
 
