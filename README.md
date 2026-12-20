@@ -1,11 +1,13 @@
 
-# 🛡️ NutriQuest
+# 🛡️ Alarashi Journey · آل رشي
+
+*Formerly NutriQuest. The web address is unchanged so existing installations and data keep working.*
 
 ### Track your food. Build your habits. Level up.
 
 ### رحلتك، غذاؤك، إنجازك.
 
-![Version](https://img.shields.io/badge/Version-0.7.0-blue)
+![Version](https://img.shields.io/badge/Version-0.7.1-blue)
 ![Status](https://img.shields.io/badge/Status-Active_Development-brightgreen)
 ![Platform](https://img.shields.io/badge/Platform-PWA-purple)
 ![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages-black)
@@ -15,12 +17,13 @@
 ![Offline](https://img.shields.io/badge/Offline-Supported-blueviolet)
 ![Account](https://img.shields.io/badge/Account-Not_Required-success)
 ![Academy](https://img.shields.io/badge/Academy-10_Chapters-goldenrod)
+![Copyright](https://img.shields.io/badge/Copyright-All_rights_reserved-lightgrey)
 
 ---
 
-## 🚀 Launch NutriQuest
+## 🚀 Launch Alarashi Journey
 
-[**Open NutriQuest**](https://alarashi94.github.io/nutriquest/)
+[**Open Alarashi Journey**](https://alarashi94.github.io/nutriquest/)
 
 Your personal nutrition adventure — available on mobile and desktop.
 
@@ -30,17 +33,17 @@ Your personal nutrition adventure — available on mobile and desktop.
 - English and Arabic support.
 - Independent, local-first data storage.
 
-Install NutriQuest on your phone and make it your own.
+Install Alarashi Journey on your phone and make it your own.
 
 **غذاء بوعي، عادات أفضل، وتقدّم كل يوم.**
 
 ## 🎯 About the Project
 
-NutriQuest is an independent, mobile-first nutrition tracking application designed to help individuals understand their nutrition, make informed food choices and develop sustainable habits.
+Alarashi Journey is an independent, mobile-first nutrition tracking application designed to help individuals understand their nutrition, make informed food choices and develop sustainable habits.
 
-Originally developed from a personal Excel nutrition tracker, NutriQuest has evolved into a Progressive Web App (PWA) combining daily nutrition tracking, intelligent food suggestions, personal food management, weight progress, nutritional education and RPG-inspired gamification.
+Originally developed from a personal Excel nutrition tracker, Alarashi Journey has evolved into a Progressive Web App (PWA) combining daily nutrition tracking, intelligent food suggestions, personal food management, weight progress, nutritional education and RPG-inspired gamification.
 
-NutriQuest goes beyond counting calories. It connects everyday food choices with knowledge, awareness and personal progress.
+Alarashi Journey goes beyond counting calories. It connects everyday food choices with knowledge, awareness and personal progress.
 
 ### Our Philosophy
 
@@ -51,9 +54,9 @@ NutriQuest goes beyond counting calories. It connects everyday food choices with
 - Understand your nutrition.
 - Make progress enjoyable.
 
-NutriQuest is developed as an independent personal software project, with a focus on simplicity, privacy and everyday usability.
+Alarashi Journey is developed as an independent personal software project, with a focus on simplicity, privacy and everyday usability.
 
-## 🌟 The NutriQuest Experience
+## 🌟 The Alarashi Journey Experience
 
 | Experience | Arabic | Purpose |
 |---|---|---|
@@ -66,7 +69,7 @@ NutriQuest is developed as an independent personal software project, with a focu
 
 ## 👤 Your Journey, Your Choice
 
-NutriQuest is designed for independent personal use.
+Alarashi Journey is designed for independent personal use.
 
 Every new installation starts with an empty personal food collection and no predefined nutritional targets.
 
@@ -84,7 +87,7 @@ Users can record their food intake without following a calorie or macronutrient 
 
 ### Independent Use Across Devices
 
-Family members and other individuals can install NutriQuest on their own devices using the same website address.
+Family members and other individuals can install Alarashi Journey on their own devices using the same website address.
 
 Each device and browser profile maintains its own:
 
@@ -158,7 +161,7 @@ Every Food Library belongs to the individual device and browser profile.
 
 ### ⚖️ Intelligent Portion Management
 
-NutriQuest supports different ways of measuring and consuming food.
+Alarashi Journey supports different ways of measuring and consuming food.
 
 - Gram-based quantities.
 - Millilitre-based quantities.
@@ -197,7 +200,7 @@ Food selection options include:
 - Manually select available foods.
 - Combine selected foods with library suggestions.
 
-NutriQuest calculates suggested food combinations and quantities, allowing users to review and adjust them before adding anything to the Food Diary.
+Alarashi Journey calculates suggested food combinations and quantities, allowing users to review and adjust them before adding anything to the Food Diary.
 
 The assistant operates locally without requiring an external AI service, subscription or additional server.
 
@@ -280,7 +283,7 @@ Achievements reward consistency, discovery and sustainable habits, never eating 
 
 **Don't just track your nutrition. Understand it.**
 
-NutriQuest Academy introduces an illustrated educational experience designed to help individuals discover the science behind everyday nutrition.
+Alarashi Journey Academy introduces an illustrated educational experience designed to help individuals discover the science behind everyday nutrition.
 
 Rather than presenting technical definitions alone, the Academy uses accessible storytelling, original illustrations and scientific diagrams to explore the relationship between food, energy, health and the human body.
 
@@ -355,7 +358,7 @@ The Academy is designed for general nutritional education, not personalized medi
 
 ## 🌍 Multilingual Experience
 
-NutriQuest is available in two languages:
+Alarashi Journey is available in two languages:
 
 | Language | Reading direction | Typography |
 |---|---|---|
@@ -520,9 +523,17 @@ The application maintains a consistent visual identity across both languages and
 - [x] Real app version in Settings, an "updated" notice and a "Check for updates" button
 - [x] Adventure mode named clearly in Settings (turn off for a classic tracker)
 
+### Version 0.7.1 — Personal Edition
+
+- [x] New name: Alarashi Journey (آل رشي), formerly NutriQuest — data, backups and web address unchanged
+- [x] Legal & Privacy section in Settings: about this project, privacy notice (German, English, Arabic), licences & credits, educational disclaimer
+- [x] Open Food Facts attribution (ODbL / DbCL / CC BY-SA) wherever product data or photos are shown
+- [x] Third-party licence notices generated from the actual build and shipped with the app
+- [x] Copyright notice: all rights reserved for the project's own material (LICENSE.md)
+
 ### Future Development
 
-NutriQuest remains under active development.
+Alarashi Journey remains under active development.
 
 Future improvements will be determined through personal use, testing, feedback and identified needs.
 
@@ -553,19 +564,19 @@ No features or release dates are committed for future versions.
 
 ### Android
 
-1. Open NutriQuest using Google Chrome.
-2. Visit [NutriQuest](https://alarashi94.github.io/nutriquest/).
+1. Open Alarashi Journey using Google Chrome.
+2. Visit [Alarashi Journey](https://alarashi94.github.io/nutriquest/).
 3. Open the browser menu.
 4. Select **Add to Home screen** or **Install app**.
 5. Confirm the installation.
-6. Open NutriQuest and personalize your experience.
+6. Open Alarashi Journey and personalize your experience.
 
 ### iOS
 
-1. Open NutriQuest using Safari.
+1. Open Alarashi Journey using Safari.
 2. Tap the Share button.
 3. Select **Add to Home Screen**.
-4. Open NutriQuest from your home screen.
+4. Open Alarashi Journey from your home screen.
 
 Barcode scanning availability depends on browser and device compatibility.
 
@@ -577,7 +588,7 @@ The development version can also be started locally using Vite.
 
 ### Changing the Language
 
-1. Open NutriQuest.
+1. Open Alarashi Journey.
 2. Navigate to Settings.
 3. Select English or العربية.
 4. The interface adapts to the selected language.
@@ -586,7 +597,7 @@ No separate application or installation is required.
 
 ## 🔄 Application Updates
 
-NutriQuest is delivered through GitHub Pages as a Progressive Web App.
+Alarashi Journey is delivered through GitHub Pages as a Progressive Web App.
 
 Application updates are distributed through the existing website and service worker.
 
@@ -594,11 +605,11 @@ Existing users can receive updated application files without creating a new acco
 
 Regular backups are recommended before major application updates.
 
-The installed version is shown in **Settings → About**, together with a **Check for updates** button. After an update has been installed, NutriQuest shows a one-time notice with the new version number.
+The installed version is shown in **Settings → About**, together with a **Check for updates** button. After an update has been installed, Alarashi Journey shows a one-time notice with the new version number.
 
 ## 🔒 Privacy and Data Ownership
 
-NutriQuest is designed around local-first data storage.
+Alarashi Journey is designed around local-first data storage.
 
 - No user account is required.
 - No subscription is required.
@@ -621,7 +632,7 @@ Each individual is responsible for protecting their device, browser profile and 
 
 ## 📴 Offline Functionality
 
-After the application and its resources have been successfully cached, NutriQuest supports offline use for its local functionality.
+After the application and its resources have been successfully cached, Alarashi Journey supports offline use for its local functionality.
 
 This includes:
 
@@ -641,7 +652,7 @@ External product lookups, web searches and external scientific reference links r
 
 ## 💾 Backup and Recovery
 
-NutriQuest includes a backup and restore mechanism.
+Alarashi Journey includes a backup and restore mechanism.
 
 Users can export their personal application data and restore it when needed.
 
@@ -660,7 +671,7 @@ Restoring a complete backup replaces the existing local application data. Backup
 
 ## 📦 Repository Structure
 
-NutriQuest keeps its development source and GitHub Pages production build in the same repository.
+Alarashi Journey keeps its development source and GitHub Pages production build in the same repository.
 
 | Location | Purpose |
 |---|---|
@@ -671,6 +682,10 @@ NutriQuest keeps its development source and GitHub Pages production build in the
 | `manifest.webmanifest` | Progressive Web App manifest |
 | `sw.js` | Production service worker |
 | `README.md` | Project documentation |
+| `LICENSE.md` | Copyright notice (all rights reserved) for the project's own material |
+| `PRIVACY.md` | Privacy notice (German, English, Arabic) — same text as in the app |
+| `DISCLAIMER.md` | Educational disclaimer and project statement |
+| `THIRD_PARTY_NOTICES.txt` | Third-party licences, shipped with the app (generated from `source/THIRD_PARTY_NOTICES.md`) |
 
 The production website is deployed from the repository root on the `main` branch using GitHub Pages.
 
@@ -731,9 +746,21 @@ The development source includes tests covering:
 
 Tests use synthetic data rather than personal nutrition records.
 
+## ⚖️ Licence and Legal
+
+Alarashi Journey is an independent, non-commercial hobby project for personal and family use — no advertising,
+subscriptions or payments, and no affiliation with any nutrition service, food manufacturer, supermarket or medical
+institution.
+
+- **Copyright:** © 2026 Mohammad Eyad Alarashi. All rights reserved — no open-source licence is granted for the
+  project's own code, texts and illustrations. See [LICENSE.md](LICENSE.md).
+- **Third parties** keep their own licences: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+- **Open Food Facts** product data (ODbL / DbCL) and photos (CC BY-SA) are attributed in the app.
+- **Privacy:** [PRIVACY.md](PRIVACY.md) — also in the app under Settings → Legal & Privacy.
+
 ## ⚠️ Disclaimer
 
-NutriQuest is a personal nutrition tracking and educational tool. It does not provide medical advice, diagnosis or treatment.
+Alarashi Journey is a personal nutrition tracking and educational tool. It does not provide medical advice, diagnosis or treatment.
 
 Nutritional calculations, product information, food suggestions and weight trends are estimates. Individual requirements and results may vary.
 
@@ -747,7 +774,7 @@ The application is intended to support informed nutritional decisions and sustai
 
 ## 🛡️ Project Identity
 
-**NUTRIQUEST**
+**ALARASHI JOURNEY**
 
 *Your personal nutrition adventure.*
 
@@ -765,4 +792,4 @@ The application is intended to support informed nutritional decisions and sustai
 
 Developed as an independent personal software project.
 
-**Version 0.7.0 — The Complete Academy · Active Development**
+**Version 0.7.1 — Personal Edition · Active Development**

@@ -7,6 +7,7 @@ import { makeBackup, download, readBackup, restoreBackup, markBackedUp } from '.
 import { toast } from '../actions.js';
 import { t as tr, U, getLang, applyLang, fmtDateTime, setNumberFormat } from '../i18n/index.js';
 import { profileName } from '../labels.js';
+import { LegalPage, LEGAL_ITEMS } from './Legal.jsx';
 
 const WD = i => tr('wd.' + i);
 
@@ -16,6 +17,7 @@ export function Settings({ onClose }) {
     last: await getSetting('lastBackup', null), language: await getSetting('language', 'en'), numberFormat: await getSetting('numberFormat', 'auto'), persisted: await getSetting('persisted', false), counts: { foods: (await all('foods')).length, entries: (await all('entries')).length }
   }), []);
   const [editP, setEditP] = useState(null);
+  const [legal, setLegal] = useState(null);
   const [restore, setRestore] = useState(null);
   if (!data) return null;
 
@@ -92,12 +94,18 @@ export function Settings({ onClose }) {
       </div>
 
       <div class="card small mute">
-        <b style={{ color: "var(--ink)" }}>NutriQuest</b> <bdi dir="ltr">v{APP_VERSION}</bdi> · {tr('about.offline')}<br />
+        <b style={{ color: "var(--ink)" }}>{tr('app.name')}</b> <bdi dir="ltr">v{APP_VERSION}</bdi> · {tr('about.offline')}<br />
         <button class="btn ghost" style={{ margin: '8px 0' }} onClick={async () => toast(tr('update.' + await checkForUpdate()))}>{tr('update.check')}</button><br />
-        {tr('about.off')} <a href="https://world.openfoodfacts.org" style={{ color: 'var(--primary)' }}>Open Food Facts</a> (ODbL).<br />
+
         {tr('about.font')}<br />
         {tr('about.medical')}
       </div>
+
+      <div class="card">
+        <h2 class="h2">{tr('legal.title')}</h2>
+        {LEGAL_ITEMS.map(k => <button class="linkrow" onClick={() => setLegal(k)}><span class="grow">{tr('legal.' + k)}</span><span class="mute" aria-hidden="true">›</span></button>)}
+      </div>
+      {legal && <LegalPage id={legal} onClose={() => setLegal(null)} />}
 
       {editP && <ProfileEditor p={editP} onClose={() => setEditP(null)} />}
       {restore && <Sheet title={tr('restore.title')} onClose={() => setRestore(null)}>

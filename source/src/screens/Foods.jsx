@@ -79,6 +79,7 @@ export function Foods({ date }) {
         ))}
         {!list.length && <div class="empty">{foods.length ? tr('foods.noMatch') : tr('foods.empty')}</div>}
       </div>
+      {list.some(f => f.provenance === 'Open Food Facts' || f.offCode) && <p class="attr" style={{ margin: '10px 2px' }}>{tr('off.listAttr')}</p>}
       {selecting && <div class="selbar" role="region" aria-label={tr('cmp.title')}>
         <button class="btn ghost" disabled={!sel.length} onClick={() => setSel([])}>{tr('cmp.clear')}</button>
         <button class="btn primary grow" disabled={sel.length < 2} onClick={() => setComparing(true)}>{sel.length < 2 ? tr('cmp.pick', { n: 2 - sel.length }) : tr('cmp.go', { n: sel.length })}</button>

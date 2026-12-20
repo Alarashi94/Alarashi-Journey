@@ -17,7 +17,7 @@ export function Welcome({ onClose }) {
   const setTheme = async v => { await setSetting('theme', v); document.documentElement.dataset.theme = v; };
 
   return (
-    <Sheet title="NutriQuest" onClose={finish} full>
+    <Sheet title={tr('app.name')} onClose={finish} full>
       <div class="welcome">
         <div class="welcome-art" aria-hidden="true">
           <svg viewBox="0 0 320 140" width="100%" height="140">

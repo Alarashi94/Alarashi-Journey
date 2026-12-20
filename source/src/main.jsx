@@ -99,7 +99,7 @@ function App() {
   return (
     <div class="app">
       <header class="top">
-        <div class="logo"><i aria-hidden="true" />NutriQuest</div>
+        <div class="logo"><i aria-hidden="true" />{t('app.name')}</div>
         {head?.gam ? <button class="lvl" onClick={() => go('rewards')} aria-label={t('app.levelAria', { lvl: level(head.xp), xp: head.xp })}><b>{t('app.lv', { lvl: level(head.xp) })}</b><bdi>{head.xp.toLocaleString(numLocale())}</bdi> {t('app.xp')}</button> : <span style={{ marginInlineStart: 'auto' }} />}
         <button class="iconbtn" aria-label={t('settings.title')} onClick={() => setSettings(true)}><ICONS.settings /></button>
       </header>

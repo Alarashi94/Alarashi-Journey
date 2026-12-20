@@ -17,7 +17,7 @@ export async function makeBackup() {
       out.stores.settings = keys.map((k, i) => [k, vals[i]]);
     } else out.stores[s] = await d.getAll(s);
   }
-  const name = `nutriquest-backup-${out.exportedAt.slice(0, 10)}.json`;
+  const name = `alarashi-journey-backup-${out.exportedAt.slice(0, 10)}.json`;
   const file = new File([JSON.stringify(out)], name, { type: 'application/json' });
   return { file, counts: Object.fromEntries(Object.entries(out.stores).map(([k, v]) => [k, v.length])) };
 }

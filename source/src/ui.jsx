@@ -121,3 +121,15 @@ export function PhotoViewer({ photoId, src: src0, title, onClose, actions }) {
     </div>
   );
 }
+
+/** Attribution for data/photos from Open Food Facts (ODbL / DbCL / CC BY-SA), shown wherever such data is shown in detail. */
+export function OffAttribution({ code, photo, note }) {
+  const L = (href, text) => <a href={href} target="_blank" rel="noopener noreferrer">{text}</a>;
+  return (
+    <p class="attr" dir="auto">
+      {note && <>{tr('fe.offNote')} </>}
+      {tr('off.attr').split(/(\{odbl\}|\{ccbysa\})/).map(x => x === '{odbl}' ? L('https://opendatacommons.org/licenses/odbl/1-0/', 'ODbL') : x === '{ccbysa}' ? (photo ? L('https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA') : 'CC BY-SA') : x)}
+      {code && /^\d{8,14}$/.test(code) && <> {L(`https://world.openfoodfacts.org/product/${code}`, tr('off.product') + ' ↗')}</>}
+    </p>
+  );
+}

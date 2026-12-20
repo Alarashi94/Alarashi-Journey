@@ -3,10 +3,12 @@
 # Keeps: .git, source/, README.md, .nojekyll and any other path listed in KEEP.
 set -eu
 cd "$(dirname "$0")/.."            # source/
+node scripts/notices.mjs
+node scripts/legal-docs.mjs
 npm test
 npm run build
 ROOT=..
-KEEP=".git source README.md .nojekyll .gitignore"
+KEEP=".git source README.md LICENSE.md PRIVACY.md DISCLAIMER.md .nojekyll .gitignore"
 for f in "$ROOT"/* "$ROOT"/.[!.]*; do
   [ -e "$f" ] || continue
   name=$(basename "$f")
