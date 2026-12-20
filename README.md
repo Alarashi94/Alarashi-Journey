@@ -30,7 +30,7 @@ Track your food, understand nutrition and build sustainable habits.
 
 ## Access and installation
 
-[Open Alarashi Journey](https://alarashi94.github.io/nutriquest/)
+[Open Alarashi Journey](https://alarashi94.github.io/Alarashi-Journey/)
 
 Open the link in a mobile browser and choose **Install app** / **Add to Home screen**. Each device and browser
 profile keeps its own data; people using the same profile share it. No account is needed and there is no central
