@@ -12,7 +12,7 @@ respective licenses.
 ```
 
 **What this covers:** the project's own source code, texts (including the Nutrition Academy articles), illustrations,
-icons and documentation in this repository (Alarashi Journey, formerly NutriQuest). No open-source or Creative Commons
+icons and documentation in this repository (Alarashi Journey). No open-source or Creative Commons
 licence is granted. You may use the published app for personal purposes; copying, redistributing, republishing or
 adapting the project's own material requires the owner's permission.
 

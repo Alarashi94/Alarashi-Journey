@@ -1,4 +1,4 @@
-// Academy illustrations — original vector artwork authored for NutriQuest (see ACADEMY-ASSETS.md).
+// Academy illustrations — original vector artwork authored for Alarashi Journey (see ACADEMY-ASSETS.md).
 // Inline SVG: no network requests, works offline, tiny, and every label is real text in the reader's language.
 // Diagrams are never mirrored for RTL; Arabic labels are centred so direction does not matter.
 // Props: L = localized labels for that figure (from src/academy/{en,ar}.js).

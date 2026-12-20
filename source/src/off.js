@@ -2,7 +2,7 @@
 // Data © Open Food Facts contributors, ODbL. https://world.openfoodfacts.org
 const n = v => (v === undefined || v === null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
 
-/** OFF category tags → NutriQuest category (first match wins, most specific first). */
+/** OFF category tags → app category (first match wins, most specific first). */
 const CAT_MAP = [
   [/cheeses|yogurts|quark|milks|dairies|dairy-desserts|puddings|creams/, 'Dairy'],
   [/beverages|drinks|sodas|juices|waters|lemonades/, 'Beverages'],

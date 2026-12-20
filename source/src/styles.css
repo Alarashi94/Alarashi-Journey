@@ -31,7 +31,9 @@ button{cursor:pointer}
 /* header */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 2px 10px;background:linear-gradient(var(--bg) 70%,transparent)}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:19px}
-.logo i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg,var(--primary),#6be0c1,var(--protein),var(--xp),var(--primary))}
+.brandmark{flex:none;display:block}
+:root{--brand-dot:#E8875A;--brand-leaf:#A3C25A}
+[data-theme="light"]{--brand-dot:#C4572E;--brand-leaf:#5F7F24}
 .lvl{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding-block:5px;padding-inline:6px 10px;border-radius:999px;font-size:13px}
 .lvl b{background:var(--xp);color:#160f2c;border-radius:999px;padding:1px 8px;font-size:12px}
 .iconbtn{min-width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px}
@@ -435,3 +437,5 @@ html[lang="ar"] .cmp-insight ul{line-height:1.9}
 .legal-de{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
 .legal-de summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .attr{font-size:12px;color:var(--mute);line-height:1.5}
+
+.welcome-art{display:flex;justify-content:center;padding:8px 0 4px}

@@ -11,6 +11,7 @@ import { Welcome } from './screens/Welcome.jsx';
 import { ICONS } from './icons.jsx';
 import { bus, mealForNow, afterChange, toast } from './actions.js';
 import { versionChange, APP_VERSION } from './version.js';
+import { BrandMark } from './brand.jsx';
 import { onRootBack, pushStep, useBackLayer } from './nav.js';
 import { t, applyLang, getLang, onLang, numLocale, setNumberFormat, getNumberFormat } from './i18n/index.js';
 import { level, RARITY, achName, achDesc } from './game.js';
@@ -99,7 +100,7 @@ function App() {
   return (
     <div class="app">
       <header class="top">
-        <div class="logo"><i aria-hidden="true" />{t('app.name')}</div>
+        <div class="logo"><BrandMark />{t('app.name')}</div>
         {head?.gam ? <button class="lvl" onClick={() => go('rewards')} aria-label={t('app.levelAria', { lvl: level(head.xp), xp: head.xp })}><b>{t('app.lv', { lvl: level(head.xp) })}</b><bdi>{head.xp.toLocaleString(numLocale())}</bdi> {t('app.xp')}</button> : <span style={{ marginInlineStart: 'auto' }} />}
         <button class="iconbtn" aria-label={t('settings.title')} onClick={() => setSettings(true)}><ICONS.settings /></button>
       </header>

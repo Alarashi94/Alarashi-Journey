@@ -26,7 +26,7 @@ export const PAGES = {
     de: { title: 'Über dieses Projekt', sections: [
       { h: 'Ein Hobbyprojekt', p: [
         'Diese Anwendung ist ein unabhängiges, nicht kommerzielles Hobbyprojekt für den persönlichen und familiären Gebrauch. Es werden keine Einnahmen durch Werbung, Abonnements oder Zahlungen erzielt. Es besteht keine Verbindung zu kommerziellen Ernährungs-Apps, Lebensmittelherstellern, Supermärkten oder medizinischen Einrichtungen. Für Inhalte und Komponenten Dritter gelten die jeweiligen Rechte und Lizenzbedingungen.',
-        'Alarashi Journey hieß bis Version 0.7.0 „NutriQuest“. Die Webadresse ist unverändert geblieben, damit bestehende Installationen und Daten weiter funktionieren.'
+        'Bestehende Einträge und Sicherungen bleiben mit jeder neuen Version kompatibel.'
       ] },
       { h: 'Urheberrecht', p: [
         '© 2026 Mohammad Eyad Alarashi. Alle Rechte vorbehalten. Programmcode, Texte (z. B. Ernährungsakademie) und Illustrationen dieses Projekts sind urheberrechtlich geschützt. Sie dürfen die App für den persönlichen Gebrauch nutzen; eine Weitergabe, Veröffentlichung oder Bearbeitung der eigenen Inhalte ist ohne Zustimmung nicht gestattet. Die von GitHub vorgesehenen Möglichkeiten, öffentliche Repositorys anzusehen und zu forken, bleiben unberührt ([GitHub: Lizenzierung](' + LINKS.ghLicensing + ')). Komponenten, Schriften und Daten Dritter unterliegen ihren eigenen Lizenzen (siehe „Lizenzen & Quellen“).'
@@ -35,7 +35,7 @@ export const PAGES = {
     en: { title: 'About this project', sections: [
       { h: 'A hobby project', p: [
         'This application is an independent, non-commercial hobby project developed for personal and family use. It does not generate revenue through advertising, subscriptions or payments. It is not affiliated with any commercial nutrition tracking service, food manufacturer, supermarket or medical institution. Third-party resources remain subject to their respective rights and licence terms.',
-        'Alarashi Journey was called “NutriQuest” up to version 0.7.0. The web address has not changed, so existing installations and data keep working.'
+        'Your existing records and backups remain compatible with every new version.'
       ] },
       { h: 'Copyright', p: [
         '© 2026 Mohammad Eyad Alarashi. All rights reserved. The code, texts (for example the Nutrition Academy) and illustrations of this project are protected by copyright. You may use the app for personal purposes; sharing, republishing or adapting the project’s own material requires permission. The viewing and forking that GitHub permits for public repositories is unaffected ([GitHub: licensing a repository](' + LINKS.ghLicensing + ')). Third-party components, fonts and data remain subject to their own licences (see “Licences & Credits”).'
@@ -44,7 +44,7 @@ export const PAGES = {
     ar: { title: 'عن هذا المشروع', sections: [
       { h: 'مشروع هواية', p: [
         'هذا التطبيق مشروع شخصي مستقل، طُوّر كهواية للاستخدام الفردي والعائلي، دون إعلانات أو اشتراكات أو مدفوعات. ولا يتبع لأي خدمة تجارية لتتبّع التغذية أو جهة طبية أو شركة أغذية أو متجر. وتظلّ حقوق المواد والمكوّنات التابعة للغير خاضعة لشروطها وتراخيصها الخاصة.',
-        'كان اسم «آل رشي» حتى الإصدار 0.7.0 هو «NutriQuest». ولم يتغيّر عنوان الموقع، كي تبقى التثبيتات الحالية والبيانات تعمل كما هي.'
+        'تبقى سجلاتك ونسخك الاحتياطية الحالية متوافقة مع كل إصدار جديد.'
       ] },
       { h: 'حقوق النشر', p: [
         '© 2026 Mohammad Eyad Alarashi. جميع الحقوق محفوظة. الكود البرمجي والنصوص (مثل «زاد المعرفة») والرسوم الخاصة بهذا المشروع محمية بحقوق النشر. يمكنك استخدام التطبيق لأغراضك الشخصية، أما مشاركة المحتوى الخاص بالمشروع أو إعادة نشره أو تعديله فتتطلّب الإذن. ولا يمسّ ذلك ما تتيحه GitHub من عرض المستودعات العامة ونسخها داخل المنصة ([GitHub: ترخيص المستودعات](' + LINKS.ghLicensing + ')). وتبقى مكوّنات الغير وخطوطهم وبياناتهم خاضعة لتراخيصها (انظر «التراخيص والمصادر»).'
