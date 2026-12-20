@@ -36,6 +36,24 @@ in the header and welcome screen (`source/src/brand.jsx`), where it follows the 
 | Apricot | `#E8875A` | 232 135 90 | Dots on dark backgrounds |
 | Spring leaf | `#A3C25A` | 163 194 90 | Leaf on dark backgrounds |
 
+## App interface palette (v0.7.3)
+
+The app's interface colours are derived from the logo. They live as CSS tokens in `source/src/styles.css`
+(dark in `:root`, light in `:root[data-theme="light"]`); `tests/palette.test.js` checks their contrast.
+
+| Role | Light | Dark |
+|---|---|---|
+| Background | warm ivory `#FAF6EE` | warm brown-black `#17120F` |
+| Cards | `#FFFDF8` | `#271F1A` |
+| Text | espresso `#2A1D15` | `#F7F1E8` |
+| Secondary text | `#4F4036` | `#CDBFAF` |
+| Buttons and active items | olive `#4F6B1D` | leaf green `#A3C25A` |
+| Levels and XP | terracotta `#B0461F` | apricot `#E8875A` |
+| Achievements | gold `#86590A` | gold `#E9C46A` |
+
+Protein, carbs and fat, the status colours (on target / close / over) and the Academy topic colours are
+separate tokens and keep their own meaning; terracotta and gold are accents, never status signals.
+
 ## Rules
 
 - **Clear space:** keep at least the diameter of the largest dot free around the mark or lockup.

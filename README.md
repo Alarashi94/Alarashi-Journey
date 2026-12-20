@@ -5,7 +5,7 @@
 ### Your personal nutrition adventure.
 ### رحلتك، غذاؤك، إنجازك
 
-![Version](https://img.shields.io/badge/Version-0.7.2-blue)
+![Version](https://img.shields.io/badge/Version-0.7.3-4F6B1D)
 ![Edition](https://img.shields.io/badge/Edition-Personal-brightgreen)
 ![Platform](https://img.shields.io/badge/Platform-PWA-purple)
 ![Storage](https://img.shields.io/badge/Storage-IndexedDB-orange)
