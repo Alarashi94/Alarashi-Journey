@@ -5,7 +5,7 @@
 
 export const LEGAL_UPDATED = '2026-12-19';
 export const OWNER = {
-  name: 'Eyad Alarashi',
+  name: 'Mohammad Eyad Alarashi',
   contact: 'https://github.com/Alarashi94',      // TODO(owner): an e-mail address is recommended for privacy requests
 };
 export const LINKS = {
@@ -16,8 +16,7 @@ export const LINKS = {
   odbl: 'https://opendatacommons.org/licenses/odbl/1-0/',
   dbcl: 'https://opendatacommons.org/licenses/dbcl/1-0/',
   ccbysa: 'https://creativecommons.org/licenses/by-sa/3.0/',
-  polyform: 'https://polyformproject.org/licenses/noncommercial/1.0.0',
-  ccbync: 'https://creativecommons.org/licenses/by-nc/4.0/',
+  ghLicensing: 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository',
   ldi: 'https://www.ldi.nrw.de'
 };
 
@@ -29,8 +28,8 @@ export const PAGES = {
         'Diese Anwendung ist ein unabhängiges, nicht kommerzielles Hobbyprojekt für den persönlichen und familiären Gebrauch. Es werden keine Einnahmen durch Werbung, Abonnements oder Zahlungen erzielt. Es besteht keine Verbindung zu kommerziellen Ernährungs-Apps, Lebensmittelherstellern, Supermärkten oder medizinischen Einrichtungen. Für Inhalte und Komponenten Dritter gelten die jeweiligen Rechte und Lizenzbedingungen.',
         'Alarashi Journey hieß bis Version 0.7.0 „NutriQuest“. Die Webadresse ist unverändert geblieben, damit bestehende Installationen und Daten weiter funktionieren.'
       ] },
-      { h: 'Nutzungsrechte', p: [
-        'Der eigene Programmcode steht unter der [PolyForm Noncommercial License 1.0.0](' + LINKS.polyform + '), die eigenen Texte und Illustrationen (z. B. Ernährungsakademie) unter [CC BY-NC 4.0](' + LINKS.ccbync + '): Nutzung, Weitergabe und Bearbeitung für nicht kommerzielle Zwecke sind erlaubt, mit Namensnennung. Komponenten, Schriften und Daten Dritter behalten ihre eigenen Lizenzen (siehe „Lizenzen & Quellen“).'
+      { h: 'Urheberrecht', p: [
+        '© 2026 Mohammad Eyad Alarashi. Alle Rechte vorbehalten. Programmcode, Texte (z. B. Ernährungsakademie) und Illustrationen dieses Projekts sind urheberrechtlich geschützt. Sie dürfen die App für den persönlichen Gebrauch nutzen; eine Weitergabe, Veröffentlichung oder Bearbeitung der eigenen Inhalte ist ohne Zustimmung nicht gestattet. Die von GitHub vorgesehenen Möglichkeiten, öffentliche Repositorys anzusehen und zu forken, bleiben unberührt ([GitHub: Lizenzierung](' + LINKS.ghLicensing + ')). Komponenten, Schriften und Daten Dritter unterliegen ihren eigenen Lizenzen (siehe „Lizenzen & Quellen“).'
       ] }
     ] },
     en: { title: 'About this project', sections: [
@@ -38,8 +37,8 @@ export const PAGES = {
         'This application is an independent, non-commercial hobby project developed for personal and family use. It does not generate revenue through advertising, subscriptions or payments. It is not affiliated with any commercial nutrition tracking service, food manufacturer, supermarket or medical institution. Third-party resources remain subject to their respective rights and licence terms.',
         'Alarashi Journey was called “NutriQuest” up to version 0.7.0. The web address has not changed, so existing installations and data keep working.'
       ] },
-      { h: 'Usage rights', p: [
-        'The project’s own code is licensed under the [PolyForm Noncommercial License 1.0.0](' + LINKS.polyform + '); its own texts and illustrations (for example the Nutrition Academy) under [CC BY-NC 4.0](' + LINKS.ccbync + '): you may use, share and adapt them for non-commercial purposes, with attribution. Third-party components, fonts and data keep their own licences (see “Licences & Credits”).'
+      { h: 'Copyright', p: [
+        '© 2026 Mohammad Eyad Alarashi. All rights reserved. The code, texts (for example the Nutrition Academy) and illustrations of this project are protected by copyright. You may use the app for personal purposes; sharing, republishing or adapting the project’s own material requires permission. The viewing and forking that GitHub permits for public repositories is unaffected ([GitHub: licensing a repository](' + LINKS.ghLicensing + ')). Third-party components, fonts and data remain subject to their own licences (see “Licences & Credits”).'
       ] }
     ] },
     ar: { title: 'عن هذا المشروع', sections: [
@@ -47,8 +46,8 @@ export const PAGES = {
         'هذا التطبيق مشروع شخصي مستقل، طُوّر كهواية للاستخدام الفردي والعائلي، دون إعلانات أو اشتراكات أو مدفوعات. ولا يتبع لأي خدمة تجارية لتتبّع التغذية أو جهة طبية أو شركة أغذية أو متجر. وتظلّ حقوق المواد والمكوّنات التابعة للغير خاضعة لشروطها وتراخيصها الخاصة.',
         'كان اسم «آل رشي» حتى الإصدار 0.7.0 هو «NutriQuest». ولم يتغيّر عنوان الموقع، كي تبقى التثبيتات الحالية والبيانات تعمل كما هي.'
       ] },
-      { h: 'حقوق الاستخدام', p: [
-        'يخضع الكود البرمجي الخاص بالمشروع لترخيص [PolyForm Noncommercial License 1.0.0](' + LINKS.polyform + ')، وتخضع نصوصه ورسومه الخاصة (مثل «زاد المعرفة») لترخيص [CC BY-NC 4.0](' + LINKS.ccbync + '): يجوز استخدامها ومشاركتها وتعديلها لأغراض غير تجارية مع ذكر المصدر. أما مكوّنات الغير وخطوطهم وبياناتهم فتبقى خاضعة لتراخيصها (انظر «التراخيص والمصادر»).'
+      { h: 'حقوق النشر', p: [
+        '© 2026 Mohammad Eyad Alarashi. جميع الحقوق محفوظة. الكود البرمجي والنصوص (مثل «زاد المعرفة») والرسوم الخاصة بهذا المشروع محمية بحقوق النشر. يمكنك استخدام التطبيق لأغراضك الشخصية، أما مشاركة المحتوى الخاص بالمشروع أو إعادة نشره أو تعديله فتتطلّب الإذن. ولا يمسّ ذلك ما تتيحه GitHub من عرض المستودعات العامة ونسخها داخل المنصة ([GitHub: ترخيص المستودعات](' + LINKS.ghLicensing + ')). وتبقى مكوّنات الغير وخطوطهم وبياناتهم خاضعة لتراخيصها (انظر «التراخيص والمصادر»).'
       ] }
     ] }
   },
@@ -166,7 +165,7 @@ export const PAGES = {
 
   credits: {
     de: { title: 'Lizenzen & Quellen', sections: [
-      { h: 'Dieses Projekt', p: ['Eigener Code: [PolyForm Noncommercial 1.0.0](' + LINKS.polyform + '). Eigene Texte und Illustrationen: [CC BY-NC 4.0](' + LINKS.ccbync + '). Die App-Symbole und alle Illustrationen wurden für dieses Projekt als Code erstellt.'] },
+      { h: 'Dieses Projekt', p: ['© 2026 Mohammad Eyad Alarashi. Alle Rechte vorbehalten. Die App-Symbole und alle Illustrationen wurden für dieses Projekt als Code erstellt.'] },
       { h: 'Software und Schriften', p: [
         'Preact (MIT), idb (ISC), Workbox (MIT, im Service Worker) sowie Hilfscode von Vite (MIT). Schriften: Inter und El Messiri (SIL Open Font License 1.1), lokal ausgeliefert. Vollständige Lizenztexte: [Hinweise zu Drittanbietern](./THIRD_PARTY_NOTICES.txt).'
       ] },
@@ -175,7 +174,7 @@ export const PAGES = {
       ] }
     ] },
     en: { title: 'Licences & Credits', sections: [
-      { h: 'This project', p: ['Own code: [PolyForm Noncommercial 1.0.0](' + LINKS.polyform + '). Own texts and illustrations: [CC BY-NC 4.0](' + LINKS.ccbync + '). The app icons and all illustrations were created as code for this project.'] },
+      { h: 'This project', p: ['© 2026 Mohammad Eyad Alarashi. All rights reserved. The app icons and all illustrations were created as code for this project.'] },
       { h: 'Software and fonts', p: [
         'Preact (MIT), idb (ISC), Workbox (MIT, in the service worker) and helper code from Vite (MIT). Fonts: Inter and El Messiri (SIL Open Font License 1.1), served locally. Full licence texts: [Third-party notices](./THIRD_PARTY_NOTICES.txt).'
       ] },
@@ -184,7 +183,7 @@ export const PAGES = {
       ] }
     ] },
     ar: { title: 'التراخيص والمصادر', sections: [
-      { h: 'هذا المشروع', p: ['الكود الخاص: [PolyForm Noncommercial 1.0.0](' + LINKS.polyform + '). النصوص والرسوم الخاصة: [CC BY-NC 4.0](' + LINKS.ccbync + '). وقد صُمّمت أيقونات التطبيق وجميع الرسوم كأكواد خاصة بهذا المشروع.'] },
+      { h: 'هذا المشروع', p: ['© 2026 Mohammad Eyad Alarashi. جميع الحقوق محفوظة. وقد صُمّمت أيقونات التطبيق وجميع الرسوم كأكواد خاصة بهذا المشروع.'] },
       { h: 'البرمجيات والخطوط', p: [
         'Preact (MIT) وidb (ISC) وWorkbox (MIT، في Service Worker) وأكواد مساعدة من Vite (MIT). الخطوط: Inter وEl Messiri (ترخيص SIL Open Font License 1.1)، وتُقدَّم محليًا. النصوص الكاملة للتراخيص: [إشعارات الأطراف الأخرى](./THIRD_PARTY_NOTICES.txt).'
       ] },

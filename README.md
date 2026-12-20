@@ -17,7 +17,7 @@
 ![Offline](https://img.shields.io/badge/Offline-Supported-blueviolet)
 ![Account](https://img.shields.io/badge/Account-Not_Required-success)
 ![Academy](https://img.shields.io/badge/Academy-10_Chapters-goldenrod)
-![Licence](https://img.shields.io/badge/Licence-Non--commercial-lightgrey)
+![Copyright](https://img.shields.io/badge/Copyright-All_rights_reserved-lightgrey)
 
 ---
 
@@ -529,7 +529,7 @@ The application maintains a consistent visual identity across both languages and
 - [x] Legal & Privacy section in Settings: about this project, privacy notice (German, English, Arabic), licences & credits, educational disclaimer
 - [x] Open Food Facts attribution (ODbL / DbCL / CC BY-SA) wherever product data or photos are shown
 - [x] Third-party licence notices generated from the actual build and shipped with the app
-- [x] Non-commercial project licence (LICENSE.md)
+- [x] Copyright notice: all rights reserved for the project's own material (LICENSE.md)
 
 ### Future Development
 
@@ -682,7 +682,7 @@ Alarashi Journey keeps its development source and GitHub Pages production build 
 | `manifest.webmanifest` | Progressive Web App manifest |
 | `sw.js` | Production service worker |
 | `README.md` | Project documentation |
-| `LICENSE.md` | Licence for the project's own code, texts and illustrations |
+| `LICENSE.md` | Copyright notice (all rights reserved) for the project's own material |
 | `PRIVACY.md` | Privacy notice (German, English, Arabic) — same text as in the app |
 | `DISCLAIMER.md` | Educational disclaimer and project statement |
 | `THIRD_PARTY_NOTICES.txt` | Third-party licences, shipped with the app (generated from `source/THIRD_PARTY_NOTICES.md`) |
@@ -752,8 +752,8 @@ Alarashi Journey is an independent, non-commercial hobby project for personal an
 subscriptions or payments, and no affiliation with any nutrition service, food manufacturer, supermarket or medical
 institution.
 
-- **Project licence:** own code under the PolyForm Noncommercial License 1.0.0, own texts and illustrations under
-  CC BY-NC 4.0 — free for non-commercial use with attribution. See [LICENSE.md](LICENSE.md).
+- **Copyright:** © 2026 Mohammad Eyad Alarashi. All rights reserved — no open-source licence is granted for the
+  project's own code, texts and illustrations. See [LICENSE.md](LICENSE.md).
 - **Third parties** keep their own licences: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 - **Open Food Facts** product data (ODbL / DbCL) and photos (CC BY-SA) are attributed in the app.
 - **Privacy:** [PRIVACY.md](PRIVACY.md) — also in the app under Settings → Legal & Privacy.

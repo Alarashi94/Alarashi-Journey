@@ -43,3 +43,9 @@ it('third-party notices list every shipped dependency with its licence', () => {
   for (const d of Object.keys(pkg.dependencies)) expect(md, d).toContain(`| ${d} |`);
   expect(readFileSync('public/THIRD_PARTY_NOTICES.txt', 'utf8')).toContain('SIL OPEN FONT LICENSE');
 });
+it('the project grants no open licence: all rights reserved, owner named consistently', () => {
+  const all = JSON.stringify(PAGES), lic = readFileSync('../LICENSE.md', 'utf8');
+  for (const s of [all, lic]) { expect(s).not.toMatch(/PolyForm|BY-NC|MIT License for this project/); expect(s).toContain('Mohammad Eyad Alarashi'); }
+  expect(lic).toContain('All rights reserved.');
+  for (const l of ['de', 'en', 'ar']) expect(JSON.stringify(PAGES.about[l])).toContain('© 2026 Mohammad Eyad Alarashi');
+});

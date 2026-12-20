@@ -44,9 +44,9 @@ Diese Anwendung ist ein unabhängiges, nicht kommerzielles Hobbyprojekt für den
 
 Alarashi Journey hieß bis Version 0.7.0 „NutriQuest“. Die Webadresse ist unverändert geblieben, damit bestehende Installationen und Daten weiter funktionieren.
 
-### Nutzungsrechte
+### Urheberrecht
 
-Der eigene Programmcode steht unter der [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0), die eigenen Texte und Illustrationen (z. B. Ernährungsakademie) unter [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): Nutzung, Weitergabe und Bearbeitung für nicht kommerzielle Zwecke sind erlaubt, mit Namensnennung. Komponenten, Schriften und Daten Dritter behalten ihre eigenen Lizenzen (siehe „Lizenzen & Quellen“).
+© 2026 Mohammad Eyad Alarashi. Alle Rechte vorbehalten. Programmcode, Texte (z. B. Ernährungsakademie) und Illustrationen dieses Projekts sind urheberrechtlich geschützt. Sie dürfen die App für den persönlichen Gebrauch nutzen; eine Weitergabe, Veröffentlichung oder Bearbeitung der eigenen Inhalte ist ohne Zustimmung nicht gestattet. Die von GitHub vorgesehenen Möglichkeiten, öffentliche Repositorys anzusehen und zu forken, bleiben unberührt ([GitHub: Lizenzierung](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)). Komponenten, Schriften und Daten Dritter unterliegen ihren eigenen Lizenzen (siehe „Lizenzen & Quellen“).
 
 ---
 
@@ -58,9 +58,9 @@ This application is an independent, non-commercial hobby project developed for p
 
 Alarashi Journey was called “NutriQuest” up to version 0.7.0. The web address has not changed, so existing installations and data keep working.
 
-### Usage rights
+### Copyright
 
-The project’s own code is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0); its own texts and illustrations (for example the Nutrition Academy) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you may use, share and adapt them for non-commercial purposes, with attribution. Third-party components, fonts and data keep their own licences (see “Licences & Credits”).
+© 2026 Mohammad Eyad Alarashi. All rights reserved. The code, texts (for example the Nutrition Academy) and illustrations of this project are protected by copyright. You may use the app for personal purposes; sharing, republishing or adapting the project’s own material requires permission. The viewing and forking that GitHub permits for public repositories is unaffected ([GitHub: licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)). Third-party components, fonts and data remain subject to their own licences (see “Licences & Credits”).
 
 ---
 
@@ -74,8 +74,8 @@ The project’s own code is licensed under the [PolyForm Noncommercial License 1
 
 كان اسم «آل رشي» حتى الإصدار 0.7.0 هو «NutriQuest». ولم يتغيّر عنوان الموقع، كي تبقى التثبيتات الحالية والبيانات تعمل كما هي.
 
-### حقوق الاستخدام
+### حقوق النشر
 
-يخضع الكود البرمجي الخاص بالمشروع لترخيص [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)، وتخضع نصوصه ورسومه الخاصة (مثل «زاد المعرفة») لترخيص [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): يجوز استخدامها ومشاركتها وتعديلها لأغراض غير تجارية مع ذكر المصدر. أما مكوّنات الغير وخطوطهم وبياناتهم فتبقى خاضعة لتراخيصها (انظر «التراخيص والمصادر»).
+© 2026 Mohammad Eyad Alarashi. جميع الحقوق محفوظة. الكود البرمجي والنصوص (مثل «زاد المعرفة») والرسوم الخاصة بهذا المشروع محمية بحقوق النشر. يمكنك استخدام التطبيق لأغراضك الشخصية، أما مشاركة المحتوى الخاص بالمشروع أو إعادة نشره أو تعديله فتتطلّب الإذن. ولا يمسّ ذلك ما تتيحه GitHub من عرض المستودعات العامة ونسخها داخل المنصة ([GitHub: ترخيص المستودعات](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)). وتبقى مكوّنات الغير وخطوطهم وبياناتهم خاضعة لتراخيصها (انظر «التراخيص والمصادر»).
 
 </div>

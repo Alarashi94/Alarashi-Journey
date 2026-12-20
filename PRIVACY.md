@@ -6,7 +6,7 @@ _Alarashi Journey (formerly NutriQuest) · last updated 2026-12-19. Generated fr
 
 ### Verantwortlich
 
-Eyad Alarashi (privates Hobbyprojekt). Kontakt: [github.com/Alarashi94](https://github.com/Alarashi94).
+Mohammad Eyad Alarashi (privates Hobbyprojekt). Kontakt: [github.com/Alarashi94](https://github.com/Alarashi94).
 
 ### Ihre Einträge bleiben auf Ihrem Gerät
 
@@ -52,7 +52,7 @@ Sie haben nach der DSGVO insbesondere das Recht auf Auskunft, Berichtigung, Lös
 
 ### Who is responsible
 
-Eyad Alarashi (private hobby project). Contact: [github.com/Alarashi94](https://github.com/Alarashi94). The German version is the primary one.
+Mohammad Eyad Alarashi (private hobby project). Contact: [github.com/Alarashi94](https://github.com/Alarashi94). The German version is the primary one.
 
 ### Your entries stay on your device
 
@@ -100,7 +100,7 @@ Under the GDPR you have in particular the right of access, rectification, erasur
 
 ### المسؤول
 
-Eyad Alarashi (مشروع هواية شخصي). للتواصل: [github.com/Alarashi94](https://github.com/Alarashi94). والنسخة الألمانية هي النسخة المرجعية.
+Mohammad Eyad Alarashi (مشروع هواية شخصي). للتواصل: [github.com/Alarashi94](https://github.com/Alarashi94). والنسخة الألمانية هي النسخة المرجعية.
 
 ### بياناتك تبقى على جهازك
 

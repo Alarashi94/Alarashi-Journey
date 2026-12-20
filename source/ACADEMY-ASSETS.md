@@ -35,8 +35,8 @@ the same artwork. Diagrams are not mirrored for Arabic; the German nutrition tab
 | `hydration-hero` | Hydration card + chapter | 1200×675 | none (decorative) | Water glass, soup, fruit, sunlit walk; cyan/sand. | Published (v0.7) |
 | `hydration-balance` | Hydration → Inside the body | 920×470 | 6 numbered markers; HTML legend | Drinks/food in, kidneys regulate, losses via breathing, sweat, urine. No amounts. | Published (v0.7) |
 
-- **Creator / source:** written as SVG code for this project by an AI assistant (Claude) at the owner's direction, reviewed by the owner. No external images, stock art, traced artwork or third-party logos were used. AI assistance does not by itself guarantee copyright protection; the project licence applies to the extent rights exist.
-- **Licence:** CC BY-NC 4.0 as part of the project's own illustrations (see LICENSE.md); no third-party attribution required.
+- **Creator / source:** written as SVG code for this project by an AI assistant (Claude) at the owner's direction, reviewed by the owner. No external images, stock art, traced artwork or third-party logos were used. AI assistance does not by itself guarantee copyright protection; the copyright notice applies to the extent rights exist.
+- **Rights:** © 2026 Mohammad Eyad Alarashi, all rights reserved (see LICENSE.md); no third-party attribution required.
 - **Size:** all ten illustrations together are about 20 KB of the app bundle (before compression) — far below the 1 MB image budget. Nothing is downloaded when the tab opens.
 - **Accessibility:** decorative art is `aria-hidden`; informative diagrams are `role="img"` with a localized `aria-label` (the figure's `alt`) and a visible localized caption next to an explanation in the text.
 - **Version:** 1 (v0.5).
