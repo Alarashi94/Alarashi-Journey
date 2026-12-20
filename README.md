@@ -5,7 +5,7 @@
 ### Your personal nutrition adventure.
 ### رحلتك، غذاؤك، إنجازك
 
-![Version](https://img.shields.io/badge/Version-0.7.2-blue)
+![Version](https://img.shields.io/badge/Version-0.7.3-4F6B1D)
 ![Edition](https://img.shields.io/badge/Edition-Personal-brightgreen)
 ![Platform](https://img.shields.io/badge/Platform-PWA-purple)
 ![Storage](https://img.shields.io/badge/Storage-IndexedDB-orange)
@@ -30,7 +30,7 @@ Track your food, understand nutrition and build sustainable habits.
 
 ## Access and installation
 
-[Open Alarashi Journey](https://alarashi94.github.io/nutriquest/)
+[Open Alarashi Journey](https://alarashi94.github.io/Alarashi-Journey/)
 
 Open the link in a mobile browser and choose **Install app** / **Add to Home screen**. Each device and browser
 profile keeps its own data; people using the same profile share it. No account is needed and there is no central

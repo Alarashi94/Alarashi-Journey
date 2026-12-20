@@ -16,7 +16,7 @@ export default defineConfig({
       manifest: {
         name: 'Alarashi Journey', short_name: 'Alarashi', // display names only; start_url/scope (the PWA identity) are unchanged description: 'Track your food. Build your habits. Level up.',
         start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
-        background_color: '#101319', theme_color: '#101319', categories: ['health', 'food', 'lifestyle'],
+        background_color: '#17120F', theme_color: '#17120F', categories: ['health', 'food', 'lifestyle'],
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

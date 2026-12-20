@@ -2,6 +2,18 @@
 
 Released versions, newest first. Dates are publication dates where recorded in the repository history.
 
+## Version 0.7.3 — Visual Identity (2026-12-20)
+
+- New colour palette taken from the logo: warm ivory with espresso text and olive buttons in light mode,
+  warm brown-black with leaf-green buttons in dark mode; terracotta and gold for levels, XP and achievements
+- XP bar now runs terracotta to gold (the old purple is gone); achievement rarity colours follow the theme
+- Stronger secondary text and inactive tab icons in both themes
+- Protein, carbs and fat keep their familiar colours; status colours (on target / close / over) unchanged
+- Phone status bar, home-screen splash and browser colour match the chosen theme
+- Repository renamed to Alarashi-Journey; the app now lives at alarashi94.github.io/Alarashi-Journey/ —
+  phones with the old home-screen app should make a backup, then install from the new address
+- Automated contrast tests read the real colour values and require at least 4.5:1 for all text colours
+
 ## Version 0.7.2 — Repository & Identity Refinement (2026-12-20)
 
 - New logo, "Seed to leaf": daily steps that grow along a path into a leaf — in the header, welcome screen,

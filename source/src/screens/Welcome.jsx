@@ -4,6 +4,7 @@ import { Sheet } from '../ui.jsx';
 import { setSetting, getSetting, useLive } from '../db.js';
 import { t as tr, getLang, applyLang } from '../i18n/index.js';
 import { ProfileEditor } from './Settings.jsx';
+import { applyTheme } from '../theme.js';
 
 /**
  * First launch on a new device. Everything here is optional: closing the window (or the back gesture)
@@ -15,7 +16,7 @@ export function Welcome({ onClose }) {
   const [plan, setPlan] = useState(null);
   const finish = async () => { await setSetting('onboarding', 'done'); onClose(); };
   const lang = async l => { await setSetting('language', l); applyLang(l); };
-  const setTheme = async v => { await setSetting('theme', v); document.documentElement.dataset.theme = v; };
+  const setTheme = async v => { await setSetting('theme', v); applyTheme(v); };
 
   return (
     <Sheet title={tr('app.name')} onClose={finish} full>

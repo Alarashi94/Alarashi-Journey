@@ -8,6 +8,7 @@ import { toast } from '../actions.js';
 import { t as tr, U, getLang, applyLang, fmtDateTime, setNumberFormat } from '../i18n/index.js';
 import { profileName } from '../labels.js';
 import { LegalPage, LEGAL_ITEMS } from './Legal.jsx';
+import { applyTheme } from '../theme.js';
 
 const WD = i => tr('wd.' + i);
 
@@ -87,7 +88,7 @@ export function Settings({ onClose }) {
         <label class="check"><input type="checkbox" checked={data.gam} onChange={e => setSetting('gamification', e.currentTarget.checked)} /> {tr('settings.gamification')}</label>
         <label class="check"><input type="checkbox" checked={data.wt} onChange={e => setSetting('weightTracking', e.currentTarget.checked)} /> {tr('settings.weight')}</label>
         <div class="seg" role="group" aria-label={tr('settings.theme')} style={{ marginTop: 8 }}>
-          {[['dark', tr('settings.dark')], ['light', tr('settings.light')]].map(([v, l]) => <button aria-pressed={data.theme === v} onClick={() => { setSetting('theme', v); document.documentElement.dataset.theme = v; }}>{l}</button>)}
+          {[['dark', tr('settings.dark')], ['light', tr('settings.light')]].map(([v, l]) => <button aria-pressed={data.theme === v} onClick={() => { setSetting('theme', v); applyTheme(v); }}>{l}</button>)}
         </div>
         <p class="tiny dim">{tr('settings.motion')}</p>
         <p class="tiny dim">{tr('settings.privacy')}</p>

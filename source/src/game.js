@@ -15,7 +15,8 @@ export const ACHIEVEMENTS = [
   { id: 'strategist', rarity: 'epic', xp: 300, icon: '♜', future: true },
   { id: 'legend', rarity: 'legendary', xp: 750, icon: '♛' }
 ];
-export const RARITY = { common: '#9aa4b2', rare: '#43B9FF', epic: '#A78BFA', legendary: '#E9BC53' };
+// Rarity colours are theme tokens (see styles.css) so they follow the palette in light and dark.
+export const RARITY = { common: 'var(--rarity-common)', rare: 'var(--rarity-rare)', epic: 'var(--rarity-epic)', legendary: 'var(--rarity-legendary)' };
 
 const TITLES = [50, 35, 20, 10, 5, 1];
 export const level = xp => 1 + Math.floor(xp / 1000);

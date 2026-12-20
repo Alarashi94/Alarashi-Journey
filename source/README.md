@@ -54,7 +54,7 @@ changing them would lose data or break existing installations. Tests in `tests/i
 | `src/backup.js` | backup `format: 'nutriquest-backup'` | Old and new backups must restore |
 | `src/version.js` | localStorage key `nq.version` | Drives the one-time "updated" notice |
 | `vite.config.js` | `base: './'`, manifest `start_url`/`scope: './'`, no manifest `id` | PWA identity of installed apps |
-| GitHub | repository `Alarashi94/nutriquest`, site `/nutriquest/` | Changing it is a separate, owner-approved migration |
+| GitHub | repository `Alarashi94/Alarashi-Journey`, site `/Alarashi-Journey/` | Another rename moves the site address; installed apps then need reinstalling from the new address |
 
 ## Before publishing — smoke test
 

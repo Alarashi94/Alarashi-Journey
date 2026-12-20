@@ -24,6 +24,7 @@ import { Academy } from './screens/Academy.jsx';
 import { Settings } from './screens/Settings.jsx';
 import { AddSheet } from './screens/AddFlow.jsx';
 import { QuickEntry } from './screens/QuickEntry.jsx';
+import { applyTheme } from './theme.js';
 
 function Layer({ onClose, children }) { useBackLayer(onClose); return children; }
 
@@ -127,8 +128,8 @@ function App() {
       {welcome && <Welcome onClose={() => setWelcome(false)} />}
       {toastMsg && <div class="toast" role="status">{toastMsg.text}{toastMsg.undo && <button onClick={async () => { await toastMsg.undo(); setToast(null); }}>{t('btn.undo')}</button>}</div>}
       {unlock && <Layer key={unlock.id} onClose={() => setUnlock(null)}><div class="unlock" onClick={() => setUnlock(null)} role="alertdialog" aria-label={t('ach.unlocked')}>
-        <div class="box" style={{ '--glow': RARITY[unlock.rarity] + '66' }}>
-          <div class="ic" style={{ background: RARITY[unlock.rarity] + '33', color: RARITY[unlock.rarity] }}>{unlock.icon}</div>
+        <div class="box" style={{ '--glow': `color-mix(in srgb, ${RARITY[unlock.rarity]} 40%, transparent)` }}>
+          <div class="ic" style={{ background: `color-mix(in srgb, ${RARITY[unlock.rarity]} 20%, transparent)`, color: RARITY[unlock.rarity] }}>{unlock.icon}</div>
           <div class="tiny" style={{ color: RARITY[unlock.rarity], fontWeight: 800 }}>{t('ach.rarityTitle', { rarity: t('rarity.' + unlock.rarity) })}</div>
           <div style={{ fontSize: 22, fontWeight: 800, margin: '6px 0' }}>{achName(unlock)}</div>
           <div class="small mute">{achDesc(unlock)}</div>
@@ -146,7 +147,7 @@ let START_WELCOME = false;
   START_WELCOME = (await getSetting('onboarding', 'done')) === 'pending' && !START_ACTION;
   setNumberFormat(await getSetting('numberFormat', 'auto'));
   applyLang(await getSetting('language', 'en'));   // before first render: no flash of the wrong direction
-  document.documentElement.dataset.theme = await getSetting('theme', 'dark');
+  applyTheme(await getSetting('theme', 'dark'));
   render(<App />, document.getElementById('app'));
   afterChange();
 })();
